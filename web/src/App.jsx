@@ -111,10 +111,13 @@ const localStore = {
     if (patch.num_other_people !== undefined) next.otras = patch.num_other_people != null ? String(patch.num_other_people) : "";
     if (patch.height_ge_28m !== undefined) next.altura28 = !!patch.height_ge_28m;
     if (patch.special_evacuation !== undefined) next.evacEspecial = !!patch.special_evacuation;
+    if (patch.num_students_0_6 !== undefined) next.alumnos0a6 = patch.num_students_0_6 != null ? String(patch.num_students_0_6) : "";
+    if (patch.num_non_self_evacuable !== undefined) next.noAutoevacuables = patch.num_non_self_evacuable != null ? String(patch.num_non_self_evacuable) : "";
     await KV.set(metaKey(code), next);
     return { name: next.name, tipo: next.tipo, etapas: next.etapas || "", alumnos: next.alumnos || "",
       ccaa: next.ccaa || "", docentes: next.docentes || "", noDocentes: next.noDocentes || "",
-      otras: next.otras || "", altura28: !!next.altura28, evacEspecial: !!next.evacEspecial };
+      otras: next.otras || "", altura28: !!next.altura28, evacEspecial: !!next.evacEspecial,
+      alumnos0a6: next.alumnos0a6 || "", noAutoevacuables: next.noAutoevacuables || "" };
   },
   async listInterviews(code) { const keys = await KV.list(respPrefix(code)); const rows = await Promise.all(keys.map((k) => KV.get(k))); return rows.filter(Boolean); },
   async resetInterviews(code) { const keys = await KV.list(respPrefix(code)); await Promise.all(keys.map((k) => KV.del(k))); },
@@ -127,7 +130,8 @@ const localStore = {
       return { code: room.code, status: "open", createdAt: room.createdAt, interviews: ivs.length,
         center: { name: room.name, tipo: room.tipo, etapas: room.etapas || "", alumnos: room.alumnos || "",
           ccaa: room.ccaa || "", docentes: room.docentes || "", noDocentes: room.noDocentes || "",
-          otras: room.otras || "", altura28: !!room.altura28, evacEspecial: !!room.evacEspecial } };
+          otras: room.otras || "", altura28: !!room.altura28, evacEspecial: !!room.evacEspecial,
+          alumnos0a6: room.alumnos0a6 || "", noAutoevacuables: room.noAutoevacuables || "" } };
     }));
     return rows.filter(Boolean).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   },
@@ -227,6 +231,8 @@ function makeApiStore(base) {
           num_other_people: center.otras ? parseInt(center.otras, 10) : null,
           height_ge_28m: !!center.altura28,
           special_evacuation: !!center.evacEspecial,
+          num_students_0_6: center.alumnos0a6 !== "" && center.alumnos0a6 != null ? parseInt(center.alumnos0a6, 10) : null,
+          num_non_self_evacuable: center.noAutoevacuables !== "" && center.noAutoevacuables != null ? parseInt(center.noAutoevacuables, 10) : null,
         })
       });
       if (!cr.ok) throw new Error("No se pudo crear el centro.");
@@ -263,6 +269,8 @@ function makeApiStore(base) {
         otras: c.num_other_people != null ? String(c.num_other_people) : "",
         altura28: !!c.height_ge_28m,
         evacEspecial: !!c.special_evacuation,
+        alumnos0a6: c.num_students_0_6 != null ? String(c.num_students_0_6) : "",
+        noAutoevacuables: c.num_non_self_evacuable != null ? String(c.num_non_self_evacuable) : "",
       };
     },
     async listInterviews(code) {
@@ -287,6 +295,8 @@ function makeApiStore(base) {
           otras: c.num_other_people != null ? String(c.num_other_people) : "",
           altura28: !!c.height_ge_28m,
           evacEspecial: !!c.special_evacuation,
+          alumnos0a6: c.num_students_0_6 != null ? String(c.num_students_0_6) : "",
+          noAutoevacuables: c.num_non_self_evacuable != null ? String(c.num_non_self_evacuable) : "",
         },
       }));
     },
@@ -465,7 +475,7 @@ const HELP_FAQ = [
     { q: "¿El informe sustituye el asesoramiento jurídico?", a: "No. Es una herramienta de prevención y una base de trabajo rigurosa; no sustituye el asesoramiento profesional ni la supervisión de la Administración educativa." },
     { q: "La página tarda en cargar la primera vez.", a: "Es normal: en el plan gratuito el servidor «duerme» tras un rato sin uso y puede tardar hasta un minuto en despertar en la primera visita." },
     { q: "He olvidado mi contraseña.", a: "En «Iniciar sesión», pulsa «¿Olvidaste tu contraseña?» y sigue las instrucciones del correo." },
-    { q: "¿En qué normativa se basa?", a: "En la LOPIVI (LO 8/2021), la LOPJM (LO 1/1996) y la LOE (LO 2/2006), entre otras, con la metodología de compliance de la ISO 37301:2021 y el RD 393/2007 de autoprotección." },
+    { q: "¿En qué normativa se basa?", a: "En la LOPIVI (LO 8/2021), la LOPJM (LO 1/1996) y la LOE (LO 2/2006), entre otras, con la metodología de compliance de la ISO 37301:2021 y la Directriz Básica de Autoprotección (Orden INT/1068/2026), que sustituye al RD 393/2007." },
   ] },
 ];
 function printHelp() {
@@ -987,7 +997,7 @@ function UsersScreen({ onBack, meId }) {
   );
 }
 function Create({ onDone, onBack }) {
-  const [form, setForm] = useState({ name: "", tipo: "concertada", etapas: "", alumnos: "", ccaa: "", docentes: "", noDocentes: "", otras: "", altura28: false, evacEspecial: false });
+  const [form, setForm] = useState({ name: "", tipo: "concertada", etapas: "", alumnos: "", ccaa: "", docentes: "", noDocentes: "", otras: "", altura28: false, evacEspecial: false, alumnos0a6: "", noAutoevacuables: "" });
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   const create = async () => {
@@ -1010,30 +1020,47 @@ function Create({ onDone, onBack }) {
   );
 }
 // Traduce el estado local del formulario (nombres "de pantalla": alumnos,
-// docentes, noDocentes, otras, altura28) al formato que espera rd393Assessment.
-function rd393FromForm(form) {
+// docentes, noDocentes, otras, altura28, evacEspecial, alumnos0a6,
+// noAutoevacuables) al formato que espera la evaluación de autoprotección.
+function autoproteccionFromForm(form) {
   return rd393Assessment({
     num_students: form.alumnos, num_teaching_staff: form.docentes,
     num_non_teaching_staff: form.noDocentes, num_other_people: form.otras,
+    num_students_0_6: form.alumnos0a6, num_non_self_evacuable: form.noAutoevacuables,
     height_ge_28m: form.altura28,
     special_evacuation: form.evacEspecial,
   });
 }
 
+// Aviso en vivo según la Directriz Básica de Autoprotección (Orden INT/1068/2026).
 function RD393Banner({ form }) {
-  const a = rd393FromForm(form);
-  if (!a.applies) return (
-    <div style={{ marginTop: 4, fontSize: 12, color: C.slate }}>
-      Ocupación total estimada: <b style={{ fontFamily: mono }}>{a.occupancy}</b> persona(s). No se alcanzan los umbrales del RD 393/2007 con los datos actuales.
-    </div>
-  );
+  const a = autoproteccionFromForm(form);
+  const tone = a.status === "obligado" ? C.med : C.slate;
+  const box = a.status === "obligado"
+    ? { background: hexA(C.med, 0.14), border: `1px solid ${hexA(C.med, 0.4)}`, color: "#7A5A16" }
+    : { background: hexA(C.navy, 0.05), border: `1px solid ${hexA(C.navy, 0.15)}`, color: C.slate };
+  const title = a.status === "obligado"
+    ? <>Con estos datos, el centro <b>está obligado a disponer de Plan de Autoprotección</b> (Directriz Básica de Autoprotección, Orden INT/1068/2026):</>
+    : a.status === "valorar"
+      ? <>No se alcanza el umbral de obligación directa (Anexo I, apdo. 2.D.1):</>
+      : <>Falta el dato que decide la obligación de Plan de Autoprotección:</>;
   return (
-    <div style={{ display: "flex", gap: 8, alignItems: "flex-start", padding: "10px 12px", borderRadius: 8, background: hexA(C.med, 0.14), border: `1px solid ${hexA(C.med, 0.4)}`, color: "#7A5A16", fontSize: 12.5 }}>
-      <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
-      <span>Con estos datos, el centro entra dentro del <b>RD 393/2007 (Norma Básica de Autoprotección)</b>: {a.reasons.join(" y ")}.</span>
+    <div style={{ display: "flex", gap: 8, alignItems: "flex-start", padding: "10px 12px", borderRadius: 8, fontSize: 12.5, ...box }}>
+      <AlertTriangle size={15} color={tone} style={{ flexShrink: 0, marginTop: 1 }} />
+      <span>
+        {title} {a.reasons.join("; ")}.
+        {a.notes && a.notes.length > 0 && (
+          <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+            {a.notes.map((n, i) => <li key={i} style={{ marginTop: 2 }}>{n}</li>)}
+          </ul>
+        )}
+        <div style={{ marginTop: 6, fontSize: 11.5 }}>Ocupación total (dato informativo): <b style={{ fontFamily: mono }}>{a.occupancy}</b> persona(s).</div>
+      </span>
     </div>
   );
 }
+
+const NO_AUTOEVAC_HELP = "Criterio Forentia 360: todo el alumnado de 0 a 6 años se computa como no autoevacuable (persona de alta vulnerabilidad, Anexo V). En «Otras personas no autoevacuables» indica el resto (p. ej., alumnado mayor de 6 años o personal con discapacidad que les impida evacuar por sí mismos), sin volver a contar al alumnado de 0 a 6 años. Si son 50 o más en total, el Plan de Autoprotección es obligatorio (Anexo I, apdo. 2.D.1).";
 
 function CenterFields({ form, set }) {
   return (
@@ -1048,18 +1075,21 @@ function CenterFields({ form, set }) {
       </label>
       <label style={{ gridColumn: "1 / -1" }}><Lbl>Etapas educativas</Lbl><input style={field} value={form.etapas} onChange={set("etapas")} placeholder="Infantil, Primaria, ESO…" /></label>
 
-      <div style={{ gridColumn: "1 / -1", marginTop: 4, fontSize: 12.5, fontWeight: 700, color: C.navy, fontFamily: mono, letterSpacing: "0.02em" }}>OCUPACIÓN Y ALTURA (RD 393/2007)</div>
+      <div style={{ gridColumn: "1 / -1", marginTop: 4, fontSize: 12.5, fontWeight: 700, color: C.navy, fontFamily: mono, letterSpacing: "0.02em" }}>AUTOPROTECCIÓN (DIRECTRIZ BÁSICA, ORDEN INT/1068/2026)</div>
       <label><Lbl>Nº de alumnado</Lbl><input style={field} value={form.alumnos} onChange={set("alumnos")} placeholder="p. ej. 620" inputMode="numeric" /></label>
       <label><Lbl>Nº de personal docente</Lbl><input style={field} value={form.docentes || ""} onChange={set("docentes")} placeholder="p. ej. 55" inputMode="numeric" /></label>
       <label><Lbl>Nº de personal no docente</Lbl><input style={field} value={form.noDocentes || ""} onChange={set("noDocentes")} placeholder="p. ej. 20" inputMode="numeric" /></label>
       <label><Lbl>Otras personas habituales</Lbl><input style={field} value={form.otras || ""} onChange={set("otras")} placeholder="p. ej. 10" inputMode="numeric" /></label>
-      <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
-        <input type="checkbox" checked={!!form.altura28} onChange={set("altura28")} style={{ width: 16, height: 16 }} />
-        <span style={{ fontSize: 13 }}>La altura de evacuación del centro es igual o superior a 28 m (aprox. 10 plantas)</span>
-      </label>
+      <label><Lbl>Alumnado de 0 a 6 años</Lbl><input style={field} value={form.alumnos0a6 || ""} onChange={set("alumnos0a6")} placeholder="p. ej. 120" inputMode="numeric" /></label>
+      <label><Lbl>Otras personas no autoevacuables</Lbl><input style={field} value={form.noAutoevacuables || ""} onChange={set("noAutoevacuables")} placeholder="p. ej. 8" inputMode="numeric" /></label>
+      <div style={{ gridColumn: "1 / -1", fontSize: 11.5, color: C.slate, marginTop: -6 }}>{NO_AUTOEVAC_HELP}</div>
       <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
         <input type="checkbox" checked={!!form.evacEspecial} onChange={set("evacEspecial")} style={{ width: 16, height: 16 }} />
-        <span style={{ fontSize: 13 }}>Centro especialmente destinado a personas con discapacidad física o psíquica o que no pueden realizar una evacuación por sus propios medios (Anexo I.e — aplica sin umbral)</span>
+        <span style={{ fontSize: 13 }}>Centro especialmente destinado a personas que no pueden evacuarse por sus propios medios (dato informativo: la obligación depende del número)</span>
+      </label>
+      <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
+        <input type="checkbox" checked={!!form.altura28} onChange={set("altura28")} style={{ width: 16, height: 16 }} />
+        <span style={{ fontSize: 13 }}>Altura de evacuación igual o superior a 28 m (dato informativo: ya no es criterio para centros docentes)</span>
       </label>
       <div style={{ gridColumn: "1 / -1" }}><RD393Banner form={form} /></div>
     </div>
@@ -1306,7 +1336,7 @@ function Participant({ code, center, onBack, defaultAll = false }) {
 /* ------------------------------ Quick ------------------------------ */
 function Quick({ onBack, canSaveRoom = false, onOpenRoom, authed = false, onAuthed, onForgot }) {
   const [step, setStep] = useState("center");
-  const [center, setCenter] = useState({ name: "", tipo: "concertada", etapas: "", alumnos: "", ccaa: "", docentes: "", noDocentes: "", otras: "", altura28: false, evacEspecial: false });
+  const [center, setCenter] = useState({ name: "", tipo: "concertada", etapas: "", alumnos: "", ccaa: "", docentes: "", noDocentes: "", otras: "", altura28: false, evacEspecial: false, alumnos0a6: "", noAutoevacuables: "" });
   const [interviews, setInterviews] = useState([]);
   const [adding, setAdding] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -1501,6 +1531,8 @@ function CenterEditForm({ center, onSave, onCancel }) {
   const [otras, setOtras] = useState((center && center.otras) || "");
   const [altura28, setAltura28] = useState(!!(center && center.altura28));
   const [evacEspecial, setEvacEspecial] = useState(!!(center && center.evacEspecial));
+  const [alumnos0a6, setAlumnos0a6] = useState((center && center.alumnos0a6) || "");
+  const [noAutoevacuables, setNoAutoevacuables] = useState((center && center.noAutoevacuables) || "");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const go = async () => {
@@ -1516,6 +1548,8 @@ function CenterEditForm({ center, onSave, onCancel }) {
         num_other_people: otras ? parseInt(otras, 10) : null,
         height_ge_28m: altura28,
         special_evacuation: evacEspecial,
+        num_students_0_6: alumnos0a6 !== "" ? parseInt(alumnos0a6, 10) : null,
+        num_non_self_evacuable: noAutoevacuables !== "" ? parseInt(noAutoevacuables, 10) : null,
       });
     }
     catch (e) { setErr(e.message || "No se pudieron guardar los datos."); setBusy(false); }
@@ -1534,20 +1568,23 @@ function CenterEditForm({ center, onSave, onCancel }) {
         </label>
         <label style={{ gridColumn: "1 / -1" }}><Lbl>Etapas educativas</Lbl><input style={field} value={etapas} onChange={(e) => setEtapas(e.target.value)} placeholder="Infantil, Primaria, ESO…" /></label>
 
-        <div style={{ gridColumn: "1 / -1", marginTop: 2, fontSize: 12, fontWeight: 700, color: C.navy, fontFamily: mono, letterSpacing: "0.02em" }}>OCUPACIÓN Y ALTURA (RD 393/2007)</div>
+        <div style={{ gridColumn: "1 / -1", marginTop: 2, fontSize: 12, fontWeight: 700, color: C.navy, fontFamily: mono, letterSpacing: "0.02em" }}>AUTOPROTECCIÓN (DIRECTRIZ BÁSICA, ORDEN INT/1068/2026)</div>
         <label><Lbl>Nº de alumnado</Lbl><input style={field} value={alumnos} onChange={(e) => setAlumnos(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 620" /></label>
         <label><Lbl>Nº de personal docente</Lbl><input style={field} value={docentes} onChange={(e) => setDocentes(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 55" /></label>
         <label><Lbl>Nº de personal no docente</Lbl><input style={field} value={noDocentes} onChange={(e) => setNoDocentes(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 20" /></label>
         <label><Lbl>Otras personas habituales</Lbl><input style={field} value={otras} onChange={(e) => setOtras(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 10" /></label>
-        <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
-          <input type="checkbox" checked={altura28} onChange={(e) => setAltura28(e.target.checked)} style={{ width: 16, height: 16 }} />
-          <span style={{ fontSize: 13 }}>La altura de evacuación del centro es igual o superior a 28 m (aprox. 10 plantas)</span>
-        </label>
+        <label><Lbl>Alumnado de 0 a 6 años</Lbl><input style={field} value={alumnos0a6} onChange={(e) => setAlumnos0a6(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 120" /></label>
+        <label><Lbl>Otras personas no autoevacuables</Lbl><input style={field} value={noAutoevacuables} onChange={(e) => setNoAutoevacuables(e.target.value.replace(/[^0-9]/g, ""))} placeholder="p. ej. 8" /></label>
+        <div style={{ gridColumn: "1 / -1", fontSize: 11.5, color: C.slate, marginTop: -4 }}>{NO_AUTOEVAC_HELP}</div>
         <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
           <input type="checkbox" checked={evacEspecial} onChange={(e) => setEvacEspecial(e.target.checked)} style={{ width: 16, height: 16 }} />
-          <span style={{ fontSize: 13 }}>Centro especialmente destinado a personas con discapacidad física o psíquica o que no pueden realizar una evacuación por sus propios medios (Anexo I.e — aplica sin umbral)</span>
+          <span style={{ fontSize: 13 }}>Centro especialmente destinado a personas que no pueden evacuarse por sus propios medios (dato informativo: la obligación depende del número)</span>
         </label>
-        <div style={{ gridColumn: "1 / -1" }}><RD393Banner form={{ alumnos, docentes, noDocentes, otras, altura28, evacEspecial }} /></div>
+        <label style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 9, cursor: "pointer" }}>
+          <input type="checkbox" checked={altura28} onChange={(e) => setAltura28(e.target.checked)} style={{ width: 16, height: 16 }} />
+          <span style={{ fontSize: 13 }}>Altura de evacuación igual o superior a 28 m (dato informativo: ya no es criterio para centros docentes)</span>
+        </label>
+        <div style={{ gridColumn: "1 / -1" }}><RD393Banner form={{ alumnos, docentes, noDocentes, otras, altura28, evacEspecial, alumnos0a6, noAutoevacuables }} /></div>
       </div>
       {err && <div style={{ fontSize: 12.5, color: C.crit, marginTop: 8 }}>{err}</div>}
       <div style={{ marginTop: 12, display: "flex", justifyContent: "flex-end", gap: 10 }}>
