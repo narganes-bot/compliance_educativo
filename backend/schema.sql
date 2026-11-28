@@ -53,6 +53,18 @@ CREATE TABLE center (
   stages         text,
   num_students   integer,
   ccaa           text,                         -- comunidad autónoma (parametriza normativa)
+  -- Ocupación (dato informativo) y datos de autoprotección. Las columnas de
+  -- personal y las dos casillas se añadieron en Neon en una migración anterior;
+  -- se recogen aquí para que una instalación nueva quede igual.
+  num_teaching_staff     integer,
+  num_non_teaching_staff integer,
+  num_other_people       integer,
+  height_ge_28m          boolean NOT NULL DEFAULT false,  -- informativo (ya no es criterio para docentes)
+  special_evacuation     boolean NOT NULL DEFAULT false,  -- informativo
+  -- Directriz Básica de Autoprotección (Orden INT/1068/2026), Anexo I, 2.D.1:
+  -- obligado si (alumnado 0-6 + otras personas no autoevacuables) >= 50.
+  num_students_0_6       integer CHECK (num_students_0_6 IS NULL OR num_students_0_6 >= 0),
+  num_non_self_evacuable integer CHECK (num_non_self_evacuable IS NULL OR num_non_self_evacuable >= 0),
   created_at     timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_center_consultancy ON center(consultancy_id);
