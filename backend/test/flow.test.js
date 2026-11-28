@@ -70,9 +70,22 @@ async function main() {
     ok(r.json.participation.levelsCovered === 3, "3 niveles cubiertos");
     r = await req(base, "GET", `/campaigns/${campaignId}/model`, { token: tokenA });
     const rated = (r.json.risks || []).filter((x) => x.status === "rated");
-    ok(r.status === 200 && r.json.engineVersion === "1.1.0", "modelo devuelve engineVersion 1.1.0");
+    ok(r.status === 200 && r.json.engineVersion === "1.3.0", "modelo devuelve engineVersion 1.3.0");
     ok(rated.length > 0, `modelo calcula riesgos (${rated.length} evaluados)`);
     ok(Array.isArray(r.json.coverage), "modelo incluye cobertura normativa");
+
+    console.log("Autoprotección (Directriz Básica, Orden INT/1068/2026)");
+    r = await req(base, "PATCH", `/rooms/${campaignCode}/center`, { token: tokenA, body: { num_students_0_6: 45, num_non_self_evacuable: 5 } });
+    ok(r.status === 200 && r.json.center.num_students_0_6 === 45 && r.json.center.num_non_self_evacuable === 5, "guardar alumnado 0-6 y otras no autoevacuables");
+    r = await req(base, "GET", `/campaigns/${campaignId}/model`, { token: tokenA });
+    const r24 = (r.json.risks || []).find((x) => x.code === "R24");
+    ok(r24 && r24.impactSuggested === 5, "45 + 5 no autoevacuables → obligado (R24 con impacto 5)");
+    r = await req(base, "GET", "/campaigns", { token: tokenA });
+    const cpRow = (r.json.campaigns || []).find((x) => x.code === campaignCode);
+    ok(cpRow && cpRow.num_students_0_6 === 45 && cpRow.num_non_self_evacuable === 5, "el listado de modelos devuelve los datos nuevos");
+    r = await req(base, "PATCH", `/rooms/${campaignCode}/center`, { token: tokenA, body: { num_students_0_6: 10, num_non_self_evacuable: null } });
+    r = await req(base, "GET", `/campaigns/${campaignId}/model`, { token: tokenA });
+    ok((r.json.risks || []).find((x) => x.code === "R24").impactSuggested === 4, "10 no autoevacuables → no obligado (R24 con impacto 4)");
 
     console.log("Documento");
     const docRes = await fetch(`${base}/campaigns/${campaignId}/document`, { method: "POST", headers: { Authorization: "Bearer " + tokenA } });
