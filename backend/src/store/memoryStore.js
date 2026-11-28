@@ -47,8 +47,9 @@ function createMemoryStore() {
     async invalidateUserResetTokens(userId) { for (const t of resetTokens.values()) if (t.user_id === userId && !t.used_at) t.used_at = new Date().toISOString(); },
 
     // ---- centros ----
-    // Guarda también los datos de ocupación y altura del RD 393/2007
-    // (personal docente, no docente, otras personas y altura ≥ 28 m).
+    // Guarda también los datos de autoprotección (Directriz Básica, Orden
+    // INT/1068/2026): ocupación, alumnado de 0 a 6 años, otras personas no
+    // autoevacuables y datos informativos (altura, centro especial).
     async createCenter(consultancy_id, d) {
       const id = genId(); const row = {
         id, consultancy_id, name: d.name, ownership: d.ownership, stages: d.stages || null,
@@ -58,6 +59,8 @@ function createMemoryStore() {
         num_other_people: d.num_other_people != null ? d.num_other_people : null,
         height_ge_28m: !!d.height_ge_28m,
         special_evacuation: !!d.special_evacuation,
+        num_students_0_6: d.num_students_0_6 != null ? d.num_students_0_6 : null,
+        num_non_self_evacuable: d.num_non_self_evacuable != null ? d.num_non_self_evacuable : null,
         created_at: new Date().toISOString(),
       };
       centers.set(id, row); return row;
@@ -75,7 +78,7 @@ function createMemoryStore() {
     async updateCampaign(consultancy_id, id, patch) { const c = await this.getCampaign(consultancy_id, id); if (!c) return null; Object.assign(c, patch); return c; },
 
     // ---- modelos guardados (listar y estado editable) ----
-    // Devuelve también los datos de ocupación y altura (RD 393/2007) del centro.
+    // Devuelve también los datos de autoprotección del centro.
     async listCampaigns(consultancy_id) {
       return [...campaigns.values()].filter((c) => c.consultancy_id === consultancy_id)
         .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
@@ -92,6 +95,8 @@ function createMemoryStore() {
             num_other_people: center.num_other_people != null ? center.num_other_people : null,
             height_ge_28m: !!center.height_ge_28m,
             special_evacuation: !!center.special_evacuation,
+            num_students_0_6: center.num_students_0_6 != null ? center.num_students_0_6 : null,
+            num_non_self_evacuable: center.num_non_self_evacuable != null ? center.num_non_self_evacuable : null,
             interview_count: count,
           };
         });
