@@ -12,13 +12,13 @@ const LAW_CATALOG = [
   { id: "rgpd", label: "RGPD / LOPDGDD", level: "Estatal" },
   { id: "cc", label: "Código Civil (arts. 1902-1904)", level: "Estatal" },
   { id: "ley40", label: "Ley 40/2015 (resp. patrimonial)", level: "Estatal" },
-  { id: "rd393", label: "RD 393/2007 (Norma Básica de Autoprotección)", level: "Estatal" },
+  { id: "dba", label: "Directriz Básica de Autoprotección (Orden INT/1068/2026)", level: "Estatal" },
   { id: "auton", label: "Protocolos autonómicos", level: "Autonómico" },
 ];
 const LAW_SHORT = {
   cdn: "CDN", lanzarote: "Lanzarote", budapest: "Budapest", dir2011: "Dir. 2011/93/UE",
   lopivi: "LOPIVI", lopjm: "LOPJM", loe124: "LOE 124", lo1_2004: "LO 1/2004",
-  ley4_2015: "Ley 4/2015", rgpd: "RGPD", cc: "CC 1902-04", ley40: "Ley 40/2015", rd393: "RD 393/2007", auton: "Autonómica",
+  ley4_2015: "Ley 4/2015", rgpd: "RGPD", cc: "CC 1902-04", ley40: "Ley 40/2015", dba: "DB Autoprotección", auton: "Autonómica",
 };
 const LAW_LEVELS = ["Internacional", "Consejo de Europa", "Unión Europea", "Estatal", "Autonómico"];
 const lawShort = (id) => LAW_SHORT[id] || id;
@@ -61,7 +61,7 @@ const RISKS = [
   { code: "R21", title: "Falta de documentación y trazabilidad", impact: 4, resp: "Secretaría / Dirección", laws: ["ley40", "rgpd"] },
   { code: "R22", title: "Deficiente coordinación con servicios sociales y autoridades", impact: 4, resp: "Coordinador/a / Dirección", laws: ["lopjm", "lopivi", "lo1_2004"] },
   { code: "R23", title: "Riesgos reputacionales e institucionales", impact: 4, resp: "Titularidad / Dirección", laws: [] },
-  { code: "R24", title: "Ausencia o falta de implantación del Plan de Autoprotección y medidas de emergencia", impact: 4, resp: "Titularidad / Dirección", laws: ["rd393", "auton"] },
+  { code: "R24", title: "Ausencia o falta de implantación del Plan de Autoprotección y medidas de emergencia", impact: 4, resp: "Titularidad / Dirección", laws: ["dba", "auton"] },
 ];
 
 const QUESTIONS = [
@@ -94,9 +94,9 @@ const QUESTIONS = [
   { id: "q27", q: "¿El centro tiene un plan de convivencia actualizado y aplicado (art. 124 LOE)?", roles: ["direccion", "jefatura"], risks: ["R05", "R08"], laws: ["loe124"] },
   { id: "q28", q: "¿Hay pauta de actuación cuando un menor es víctima de violencia de género en su entorno?", roles: ["coordinador", "direccion"], risks: ["R22", "R04"], laws: ["lo1_2004"] },
   { id: "q29", q: "¿Se aplican los protocolos autonómicos vigentes (acoso, ciberacoso, maltrato)?", roles: ["coordinador", "jefatura"], risks: ["R02", "R05", "R06"], laws: ["auton"] },
-  { id: "q30", q: "¿Dispone el centro de Plan de Autoprotección (o plan de emergencias) elaborado, actualizado y, cuando es exigible, registrado conforme al RD 393/2007 y la normativa autonómica?", roles: ["titularidad", "direccion"], risks: ["R24"], laws: ["rd393", "auton"] },
-  { id: "q31", q: "¿Se realiza al menos un simulacro de evacuación al año y se registran sus resultados e incidencias?", roles: ["direccion", "jefatura", "profesorado"], risks: ["R24"], laws: ["rd393", "auton"] },
-  { id: "q32", q: "¿El personal conoce sus funciones en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios)?", roles: ["profesorado", "nodocente"], risks: ["R24"], laws: ["rd393"] },
+  { id: "q30", q: "¿Dispone el centro de Plan de Autoprotección (o plan de emergencias) elaborado, actualizado y, cuando es exigible, registrado conforme a la Directriz Básica de Autoprotección (Orden INT/1068/2026) y la normativa autonómica?", roles: ["titularidad", "direccion"], risks: ["R24"], laws: ["dba", "auton"] },
+  { id: "q31", q: "¿Se realiza al menos un simulacro de evacuación al año y se registran sus resultados e incidencias?", roles: ["direccion", "jefatura", "profesorado"], risks: ["R24"], laws: ["dba", "auton"] },
+  { id: "q32", q: "¿El personal conoce sus funciones en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios)?", roles: ["profesorado", "nodocente"], risks: ["R24"], laws: ["dba"] },
 ];
 
 // Acción correctora recomendada para cada control (pregunta). Cuando un control
@@ -132,9 +132,9 @@ const QUESTION_ACTIONS = {
   q27: "Actualizar y aplicar el plan de convivencia conforme al art. 124 de la LOE, con seguimiento en el consejo escolar.",
   q28: "Aprobar una pauta de actuación y derivación cuando un menor sea víctima de violencia de género en su entorno, coordinada con los recursos especializados (LO 1/2004).",
   q29: "Aplicar los protocolos autonómicos vigentes de acoso, ciberacoso y maltrato, verificando su versión actualizada con la Consejería de Educación.",
-  q30: "Elaborar, actualizar y —cuando sea exigible— registrar el Plan de Autoprotección conforme al RD 393/2007 y la normativa autonómica, integrándolo con las medidas de emergencia del centro.",
+  q30: "Elaborar, actualizar y —cuando sea exigible— registrar el Plan de Autoprotección conforme a la Directriz Básica de Autoprotección (Orden INT/1068/2026) y la normativa autonómica, integrándolo con las medidas de emergencia del centro.",
   q31: "Realizar al menos un simulacro de evacuación anual, registrar sus resultados e incidencias y adoptar las medidas de mejora que procedan.",
-  q32: "Asignar y difundir las funciones del personal en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios) y formarlo periódicamente.",
+  q32: "Asignar y difundir las funciones del personal en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios) y formarlo periódicamente, incluidas las actuaciones dirigidas a las personas de alta vulnerabilidad (alumnado de hasta 6 años y personas con discapacidad).",
 };
 
 // Propósito de cada pregunta: qué comprueba y por qué se pregunta. Se muestra
@@ -170,7 +170,7 @@ const QUESTION_HELP = {
   q27: "Comprueba que el centro tiene un plan de convivencia actualizado y aplicado (art. 124 LOE).",
   q28: "Verifica la actuación específica cuando un menor es víctima de violencia de género en su entorno.",
   q29: "Comprueba que se aplican los protocolos autonómicos vigentes de acoso, ciberacoso y maltrato de la CCAA.",
-  q30: "Verifica la existencia y, cuando es exigible, el registro del Plan de Autoprotección (RD 393/2007).",
+  q30: "Verifica la existencia y, cuando es exigible, el registro del Plan de Autoprotección (Directriz Básica de Autoprotección, Orden INT/1068/2026).",
   q31: "Comprueba que la evacuación se practica de verdad: al menos un simulacro anual registrado.",
   q32: "Verifica que el personal conoce sus funciones en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios).",
 };
@@ -249,9 +249,9 @@ const QUESTION_NORMS = {
   q27: "LOE (LO 2/2006), art. 124 (plan de convivencia).",
   q28: "LO 1/2004 (violencia de género); LOPIVI (LO 8/2021).",
   q29: "Protocolos autonómicos vigentes (acoso, ciberacoso, maltrato) de la Consejería de Educación.",
-  q30: "RD 393/2007, art. 2 y Anexo I.e (Plan de Autoprotección); art. 9 (régimen sancionador); normativa autonómica.",
-  q31: "RD 393/2007 (simulacros de evacuación); Ley 31/1995 (PRL), art. 20 (medidas de emergencia).",
-  q32: "Ley 31/1995 (PRL), art. 20 (medidas de emergencia); RD 393/2007.",
+  q30: "Directriz Básica de Autoprotección (Orden INT/1068/2026), Anexo I, apdo. 2.D (centros docentes obligados) y apdo. 2.6 (revisión y adaptación de planes); Ley 17/2015 del Sistema Nacional de Protección Civil (régimen sancionador); normativa autonómica.",
+  q31: "Directriz Básica de Autoprotección (Orden INT/1068/2026), apdo. 2.5.2 (simulacro al menos una vez al año, evaluando sus resultados); Ley 31/1995 (PRL), art. 20 (medidas de emergencia).",
+  q32: "Ley 31/1995 (PRL), art. 20 (medidas de emergencia); Directriz Básica de Autoprotección (Orden INT/1068/2026), apdo. 2.2.3.k (formación en actuaciones para personas de alta vulnerabilidad) y Anexo V.",
 };
 
 // Devuelve la ficha completa de una pregunta: número, texto, propósito,
@@ -357,29 +357,38 @@ function questionInfluence(qid, weights) {
 const validPI = (v) => (Number.isInteger(v) && v >= 1 && v <= 5 ? v : null);
 
 // Acepta el centro en cualquiera de sus formatos (app, backend o motor) y
-// devuelve la evaluación RD 393/2007, o null si no hay datos del centro.
-function rd393FromCenter(center) {
+// devuelve la evaluación de autoprotección (Directriz Básica, Orden
+// INT/1068/2026), o null si no hay datos del centro.
+function autoproteccionFromCenter(center) {
   if (!center) return null;
-  if (center.rd393) return center.rd393;
-  const pick = (...vals) => { for (const v of vals) if (v !== undefined && v !== null) return v; return null; };
-  return rd393Assessment({
+  // Se recalcula siempre que haya datos brutos: una evaluación guardada con el
+  // criterio antiguo (RD 393/2007) no debe reutilizarse.
+  const cached = center.autoproteccion || center.rd393;
+  if (cached && cached.norma === DBA_NORMA_ID) return cached;
+  const pick = (...vals) => { for (const v of vals) if (v !== undefined && v !== null && v !== "") return v; return null; };
+  return autoproteccionAssessment({
     num_students: pick(center.num_students, center.alumnos),
     num_teaching_staff: pick(center.num_teaching_staff, center.docentes),
     num_non_teaching_staff: pick(center.num_non_teaching_staff, center.noDocentes),
     num_other_people: pick(center.num_other_people, center.otras),
+    num_students_0_6: pick(center.num_students_0_6, center.alumnos0a6),
+    num_non_self_evacuable: pick(center.num_non_self_evacuable, center.noAutoevacuables),
     height_ge_28m: pick(center.height_ge_28m, center.alturaGe28m, center.altura28) || false,
     special_evacuation: pick(center.special_evacuation, center.evacuacionEspecial, center.evacEspecial) || false,
   });
 }
+// Nombre antiguo, mantenido para no romper docgen.js, routes.js ni App.jsx.
+const rd393FromCenter = autoproteccionFromCenter;
 
 function computeRisks(interviews, overrides = {}, center = null, weights = null) {
   overrides = overrides && typeof overrides === "object" ? overrides : {};
   // Config de pesos: reparto por pregunta del modelo fusionado sobre el predeterminado.
   const W = resolveWeights(weights);
-  // Si el RD 393/2007 es de aplicación al centro, el impacto del riesgo R24
-  // sube a Muy alto (5): la autoprotección pasa de buena práctica exigible a
-  // obligación legal directa y sancionable (arts. 2 y 9 RD 393/2007).
-  const rd393 = rd393FromCenter(center);
+  // Si el centro está obligado a Plan de Autoprotección (Directriz Básica de
+  // Autoprotección, Anexo I, 2.D.1), el impacto del riesgo R24 sube a Muy alto
+  // (5): pasa de buena práctica a obligación legal directa y sancionable
+  // (régimen sancionador de la Ley 17/2015).
+  const rd393 = autoproteccionFromCenter(center);
   return RISKS.map((risk) => {
     const qs = QUESTIONS.filter((q) => q.risks.includes(risk.code));
     const answers = [];
@@ -443,33 +452,99 @@ function computeCoverage(interviews) {
   });
 }
 
-const RD393_OCCUPANCY_THRESHOLD = 2000;
-const RD393_HEIGHT_THRESHOLD_M = 28;
-function rd393Assessment(center) {
+// ---------------------------------------------------------------------------
+// AUTOPROTECCIÓN — Directriz Básica de Planificación de Protección Civil de
+// autoprotección (Orden INT/1068/2026, BOE 10/10/2026, efectos 11/10/2026).
+// Sustituye al RD 393/2007, que dejó de aplicarse con su publicación.
+//
+// Centros de uso docente (Anexo I, apartado 2.D):
+//  · D.1 — obligados: centros a los que asistan 50 o más personas que no
+//    pueden ser evacuadas por sus propios medios (incluidas personas con
+//    discapacidad física, psíquica, cognitiva o sensorial).
+//  · D.2 — cualquier otro centro docente cuya actividad pueda generar
+//    emergencias de protección civil: requiere valoración de riesgos.
+//  · Por debajo del umbral, deben realizarse en todo caso los protocolos de
+//    evacuación y/o emergencia.
+//  · Para centros docentes ya NO hay umbral de ocupación total ni de altura.
+//  · Las CCAA pueden fijar umbrales más restrictivos.
+//  · Anexo V: los niños de hasta 6 años son personas de alta vulnerabilidad.
+//  · Planes existentes: adaptación en un plazo máximo de 4 años (apdo. 2.6.3).
+//
+// CRITERIO FORENTIA 360 (decisión de metodología, no literal de la norma):
+// todo el alumnado de 0 a 6 años cuenta como "no autoevacuable" a efectos del
+// umbral D.1, porque el Anexo V lo considera de alta vulnerabilidad.
+// Personas no autoevacuables = alumnado de 0 a 6 años (num_students_0_6)
+//   + otras personas no autoevacuables mayores de 6 años o adultas, p. ej. con
+//     discapacidad (num_non_self_evacuable). Para no contar dos veces, este
+//     segundo dato NO debe incluir alumnado de 0 a 6 años.
+// ---------------------------------------------------------------------------
+const DBA_NORMA_ID = "dba-2026";
+const DBA_NORMA_LABEL = "Directriz Básica de Autoprotección (Orden INT/1068/2026)";
+const DBA_D1_THRESHOLD = 50;
+
+function autoproteccionAssessment(center) {
   center = center || {};
-  const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
-  const students = n(center.num_students);
-  const teaching = n(center.num_teaching_staff);
-  const nonTeaching = n(center.num_non_teaching_staff);
-  const others = n(center.num_other_people);
-  const occupancy = students + teaching + nonTeaching + others;
-  const byOccupancy = occupancy >= RD393_OCCUPANCY_THRESHOLD;
-  const byHeight = !!center.height_ge_28m;
-  // Anexo I.e, primer supuesto: centros especialmente destinados a personas con
-  // discapacidad física o psíquica o que no puedan evacuar por sus propios
-  // medios. Aplica SIN umbral de ocupación ni altura.
+  const n = (v) => { const x = Number(v); return Number.isFinite(x) && x >= 0 ? x : 0; };
+  const optN = (v) => {
+    if (v === undefined || v === null || v === "") return null;
+    const x = Number(v);
+    return Number.isFinite(x) && x >= 0 ? Math.floor(x) : null;
+  };
+  const occupancy = n(center.num_students) + n(center.num_teaching_staff)
+    + n(center.num_non_teaching_staff) + n(center.num_other_people);
+  const students0to6 = optN(center.num_students_0_6);
+  const otherNonSelfEvacuable = optN(center.num_non_self_evacuable);
+  const nonSelfEvacuable = (students0to6 === null && otherNonSelfEvacuable === null)
+    ? null : (students0to6 || 0) + (otherNonSelfEvacuable || 0);
+  const breakdown = [];
+  if (students0to6) breakdown.push(`${students0to6} alumno/a(s) de 0 a 6 años`);
+  if (otherNonSelfEvacuable) breakdown.push(`${otherNonSelfEvacuable} otra(s) persona(s) no autoevacuable(s)`);
+  const detail = breakdown.length ? ` (${breakdown.join(" + ")})` : "";
   const bySpecial = !!center.special_evacuation;
+  const heightDeclared = !!center.height_ge_28m;
+  const byD1 = nonSelfEvacuable !== null && nonSelfEvacuable >= DBA_D1_THRESHOLD;
+
   const reasons = [];
-  if (bySpecial) reasons.push("centro especialmente destinado a personas que no pueden realizar una evacuación por sus propios medios (Anexo I.e, sin umbral)");
-  if (byOccupancy) reasons.push(`ocupación total de ${occupancy} personas (≥ ${RD393_OCCUPANCY_THRESHOLD})`);
-  if (byHeight) reasons.push(`altura de evacuación ≥ ${RD393_HEIGHT_THRESHOLD_M} m (10 plantas)`);
-  return { occupancy, byOccupancy, byHeight, bySpecial, applies: byOccupancy || byHeight || bySpecial, reasons };
+  const notes = [];
+  let status;
+  if (byD1) {
+    status = "obligado";
+    reasons.push(`asisten ${nonSelfEvacuable} personas que no pueden evacuarse por sus propios medios${detail} (≥ ${DBA_D1_THRESHOLD}; Anexo I, apdo. 2.D.1)`);
+  } else if (nonSelfEvacuable === null) {
+    status = "dato_pendiente";
+    reasons.push("falta indicar el alumnado de 0 a 6 años y las demás personas que no pueden evacuarse por sus propios medios, que son los datos que deciden la obligación (Anexo I, apdo. 2.D.1)");
+    if (bySpecial) notes.push("El centro está marcado como especialmente destinado a personas que no pueden evacuarse por sus propios medios: con la nueva Directriz esto ya no basta por sí solo; hay que contar cuántas son (umbral de 50).");
+  } else {
+    status = "valorar";
+    reasons.push(`${nonSelfEvacuable} persona(s) no autoevacuable(s)${detail}, por debajo del umbral de ${DBA_D1_THRESHOLD} del apdo. 2.D.1`);
+    notes.push("Valorar si la actividad del centro puede generar emergencias de protección civil (Anexo I, apdo. 2.D.2) y si la comunidad autónoma fija umbrales más restrictivos.");
+    notes.push("En todo caso deben realizarse los protocolos de evacuación y/o emergencia.");
+  }
+  if (heightDeclared) notes.push("La altura de evacuación (≥ 28 m) ya no es criterio de obligación para centros docentes en la nueva Directriz; se conserva como dato informativo.");
+  notes.push("Criterio aplicado: todo el alumnado de 0 a 6 años se computa como no autoevacuable, por su consideración de persona de alta vulnerabilidad (Anexo V).");
+
+  return {
+    norma: DBA_NORMA_ID, normaLabel: DBA_NORMA_LABEL,
+    status, applies: byD1, byD1,
+    nonSelfEvacuable, students0to6, otherNonSelfEvacuable, threshold: DBA_D1_THRESHOLD,
+    occupancy, bySpecial, heightDeclared,
+    // Campos del criterio antiguo: se mantienen para compatibilidad y siempre a false.
+    byOccupancy: false, byHeight: false,
+    reasons, notes,
+  };
 }
+// Nombre antiguo, mantenido para no romper routes.js, engine-io.js ni App.jsx.
+const rd393Assessment = autoproteccionAssessment;
+// Umbrales del criterio antiguo: ya no se usan en el cálculo; se exportan solo
+// por compatibilidad con código que todavía los importe.
+const RD393_OCCUPANCY_THRESHOLD = null;
+const RD393_HEIGHT_THRESHOLD_M = null;
 
 module.exports = {
   LAW_CATALOG, LAW_LEVELS, lawShort, lawLabel, ROLES, roleLabel, roleShort,
   RISKS, QUESTIONS, QUESTION_ACTIONS, QUESTION_HELP, QUESTION_RESPONSIBLE, QUESTION_NORMS, questionMeta, ANSWER_VALUE, ANSWER_LABEL, bandOf, BAND_LABEL,
   computeRisks, computeCoverage, CONSULTANT_ROLE,
+  autoproteccionAssessment, autoproteccionFromCenter, DBA_NORMA_ID, DBA_NORMA_LABEL, DBA_D1_THRESHOLD,
   rd393Assessment, rd393FromCenter, RD393_OCCUPANCY_THRESHOLD, RD393_HEIGHT_THRESHOLD_M,
   DEFAULT_WEIGHTS, resolveWeights, effectiveWeight, questionInfluence,
 };

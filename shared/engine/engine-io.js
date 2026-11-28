@@ -2,7 +2,7 @@
 /* engine-io.js — copia de shared/engine/engine-io.js del repo */
 const E = require("./engine.js");
 
-const ENGINE_VERSION = "1.2.0";
+const ENGINE_VERSION = "1.3.0";
 const VALID_ANSWERS = new Set(["si", "parcial", "no", "ns"]);
 const QIDS = new Set(E.QUESTIONS.map((q) => q.id));
 const ROLE_IDS = new Set([...E.ROLES.map((r) => r.id), E.CONSULTANT_ROLE]);
@@ -36,6 +36,13 @@ function normalizeInterview(iv) {
   return { id: (iv && iv.id) || null, role, alias: toAlias(iv && (iv.alias || iv.name)), answers, comments };
 }
 
+// Normaliza un dato numérico opcional: cadena de dígitos o "" si no hay dato.
+const numStr = (v) => {
+  if (v === undefined || v === null || v === "") return "";
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) && n >= 0 ? String(n) : "";
+};
+
 function normalizeCenter(c) {
   c = c || {};
   const center = {
@@ -49,11 +56,14 @@ function normalizeCenter(c) {
     otras: (c.otras != null ? c.otras : c.num_other_people != null ? c.num_other_people : "").toString().slice(0, 20),
     alturaGe28m: !!(c.alturaGe28m != null ? c.alturaGe28m : c.altura28 != null ? c.altura28 : c.height_ge_28m),
     evacuacionEspecial: !!(c.evacuacionEspecial != null ? c.evacuacionEspecial : c.evacEspecial != null ? c.evacEspecial : c.special_evacuation),
+    alumnos0a6: numStr(c.alumnos0a6 != null ? c.alumnos0a6 : c.num_students_0_6),
+    noAutoevacuables: numStr(c.noAutoevacuables != null ? c.noAutoevacuables : c.num_non_self_evacuable),
   };
   center.rd393 = E.rd393Assessment({
     num_students: center.alumnos, num_teaching_staff: center.docentes,
     num_non_teaching_staff: center.noDocentes, num_other_people: center.otras,
     height_ge_28m: center.alturaGe28m, special_evacuation: center.evacuacionEspecial,
+    num_students_0_6: center.alumnos0a6, num_non_self_evacuable: center.noAutoevacuables,
   });
   return center;
 }
