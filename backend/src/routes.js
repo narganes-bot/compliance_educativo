@@ -20,11 +20,14 @@ const toEngineCenter = (c) => {
     otras: c.num_other_people != null ? String(c.num_other_people) : "",
     alturaGe28m: !!c.height_ge_28m,
     evacuacionEspecial: !!c.special_evacuation,
+    alumnos0a6: c.num_students_0_6 != null ? String(c.num_students_0_6) : "",
+    noAutoevacuables: c.num_non_self_evacuable != null ? String(c.num_non_self_evacuable) : "",
   };
   center.rd393 = E.rd393Assessment({
     num_students: c.num_students, num_teaching_staff: c.num_teaching_staff,
     num_non_teaching_staff: c.num_non_teaching_staff, num_other_people: c.num_other_people,
     height_ge_28m: c.height_ge_28m, special_evacuation: c.special_evacuation,
+    num_students_0_6: c.num_students_0_6, num_non_self_evacuable: c.num_non_self_evacuable,
   });
   return center;
 };
@@ -199,7 +202,7 @@ function buildRouter(store) {
   }));
 
   r.post("/centers", requireAuth, asyncH(async (req, res) => {
-    const { name, ownership, stages, num_students, ccaa, num_teaching_staff, num_non_teaching_staff, num_other_people, height_ge_28m, special_evacuation } = req.body || {};
+    const { name, ownership, stages, num_students, ccaa, num_teaching_staff, num_non_teaching_staff, num_other_people, height_ge_28m, special_evacuation, num_students_0_6, num_non_self_evacuable } = req.body || {};
     if (!name) fail(400, "missing_fields", "El nombre del centro es obligatorio.");
     if (!["publica", "concertada", "privada"].includes(ownership)) fail(400, "invalid_ownership", "Titularidad no válida.");
     const posInt = (v) => { if (v === undefined || v === null || v === "") return null; const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? n : null; };
@@ -212,6 +215,8 @@ function buildRouter(store) {
       num_other_people: posInt(num_other_people),
       height_ge_28m: !!height_ge_28m,
       special_evacuation: !!special_evacuation,
+      num_students_0_6: posInt(num_students_0_6),
+      num_non_self_evacuable: posInt(num_non_self_evacuable),
     });
     await audit(req.auth.consultancyId, { actor_user_id: req.auth.userId, action: "create_center", entity: "center", entity_id: center.id, ip: ipOf(req) });
     res.status(201).json({ center });
@@ -437,6 +442,8 @@ function buildRouter(store) {
     if (b.num_other_people !== undefined) patch.num_other_people = posInt(b.num_other_people);
     if (b.height_ge_28m !== undefined) patch.height_ge_28m = !!b.height_ge_28m;
     if (b.special_evacuation !== undefined) patch.special_evacuation = !!b.special_evacuation;
+    if (b.num_students_0_6 !== undefined) patch.num_students_0_6 = posInt(b.num_students_0_6);
+    if (b.num_non_self_evacuable !== undefined) patch.num_non_self_evacuable = posInt(b.num_non_self_evacuable);
     if (!Object.keys(patch).length) fail(400, "no_changes", "No hay cambios que guardar.");
     const updated = await store.updateCenter(req.auth.consultancyId, room.center.id, patch);
     if (!updated) fail(404, "not_found", "Centro no encontrado.");
@@ -448,6 +455,8 @@ function buildRouter(store) {
         num_teaching_staff: updated.num_teaching_staff, num_non_teaching_staff: updated.num_non_teaching_staff,
         num_other_people: updated.num_other_people, height_ge_28m: updated.height_ge_28m,
         special_evacuation: updated.special_evacuation,
+        num_students_0_6: updated.num_students_0_6 != null ? updated.num_students_0_6 : null,
+        num_non_self_evacuable: updated.num_non_self_evacuable != null ? updated.num_non_self_evacuable : null,
       },
     });
   }));
