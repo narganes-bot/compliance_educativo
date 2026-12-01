@@ -106,6 +106,12 @@ const QUESTIONS = [
   { id: "q36", q: "¿Las comunicaciones del personal con el alumnado y con las familias se hacen solo por los canales del centro (plataforma, correo institucional), sin grupos de mensajería personales?", roles: ["profesorado", "nodocente", "direccion"], risks: ["R09", "R18"], laws: ["lopivi", "rgpd"] },
   { id: "q37", q: "¿El protocolo de ciberacoso regula las grabaciones entre alumnos, los contenidos falsos o sexuales creados con IA y el acceso a móviles o redes del alumnado ante indicios de ciberacoso, sexting o grooming, con intervención del coordinador y del DPD?", roles: ["profesorado", "coordinador", "jefatura"], risks: ["R06", "R07", "R25"], laws: ["lopivi", "auton", "ria"] },
   { id: "q38", q: "¿Conocen secretaría y tutores las resoluciones judiciales que limitan la información o el contacto de un progenitor (privación de patria potestad, orden de alejamiento, violencia de género) antes de dar información o entregar al alumno?", roles: ["nodocente", "profesorado"], risks: ["R16", "R22"], laws: ["lo1_2004", "rgpd"] },
+  { id: "q39", q: "¿El Coordinador/a de Bienestar consulta al Delegado de Protección de Datos cuando un caso exige comunicar o conservar datos sensibles del alumnado?", roles: ["coordinador", "dpd", "direccion"], risks: ["R03", "R18"], laws: ["lopivi", "rgpd"] },
+  { id: "q40", q: "¿El personal toma fotos o vídeos del alumnado solo con dispositivos del centro y nunca los guarda ni los comparte desde su móvil, mensajería o redes personales?", roles: ["profesorado", "nodocente", "jefatura"], risks: ["R25", "R09"], laws: ["rgpd"] },
+  { id: "q41", q: "Si el centro tiene cámaras, ¿están fuera de aulas en horario lectivo, aseos y vestuarios, señalizadas, con acceso limitado a las grabaciones y borrado en un mes? (Si no hay cámaras, responda Sí.)", roles: ["nodocente", "dpd", "direccion"], risks: ["R16", "R18"], laws: ["rgpd"] },
+  { id: "q42", q: "¿Los sociogramas y encuestas sobre acoso o convivencia tienen una finalidad definida, acceso limitado a quien interviene y son anónimos cuando no hace falta identificar a nadie?", roles: ["profesorado", "coordinador", "jefatura"], risks: ["R05", "R18"], laws: ["rgpd", "loe124"] },
+  { id: "q43", q: "¿Hay normas del centro que prohíban introducir datos del alumnado en herramientas de IA no autorizadas y que limiten el uso de IA por el alumnado a herramientas aprobadas, con cuentas del centro y adecuadas a su edad?", roles: ["profesorado", "dpd", "titularidad"], risks: ["R06", "R19"], laws: ["rgpd", "ria"] },
+  { id: "q44", q: "¿Los datos de salud del alumnado (alergias, medicación, necesidades de atención) están actualizados y al alcance solo del personal que los necesita, también en salidas y excursiones?", roles: ["profesorado", "nodocente", "jefatura"], risks: ["R12", "R13"], laws: ["rgpd", "auton"] },
 ];
 
 // Acción correctora recomendada para cada control (pregunta). Cuando un control
@@ -149,6 +155,12 @@ const QUESTION_ACTIONS = {
   q36: "Aprobar una norma de comunicación que limite el contacto del personal con el alumnado y las familias a los canales del centro e incluirla en el código de conducta.",
   q37: "Ampliar el protocolo de ciberacoso para regular las grabaciones entre alumnos, los contenidos generados con IA y el acceso a dispositivos y redes del alumnado, con ponderación previa e intervención del Coordinador/a de Bienestar y del Delegado de Protección de Datos.",
   q38: "Registrar en el expediente las resoluciones judiciales sobre patria potestad, custodia o alejamiento y avisar a secretaría y tutores antes de facilitar información o entregar al alumno.",
+  q39: "Establecer por escrito la colaboración entre el Coordinador/a de Bienestar y el Delegado de Protección de Datos en la gestión de casos: comunicaciones a autoridades, intercambio de información y conservación de la documentación.",
+  q40: "Prohibir el uso de dispositivos y cuentas personales para captar, guardar o difundir imágenes del alumnado y facilitar dispositivos del centro para ello.",
+  q41: "Retirar o reorientar las cámaras de aulas en horario lectivo, aseos y vestuarios; señalizarlas; limitar el acceso a las grabaciones y borrarlas en el plazo máximo de un mes.",
+  q42: "Definir la finalidad de cada sociograma o encuesta de convivencia, limitar el acceso a sus resultados y usar cuestionarios anónimos cuando no sea necesario identificar.",
+  q43: "Aprobar una norma de uso de la IA: herramientas autorizadas, prohibición de introducir datos del alumnado en servicios no autorizados, cuentas del centro y edad mínima.",
+  q44: "Actualizar cada curso las fichas de salud del alumnado, limitar su acceso al personal que lo necesita y entregar a quien acompaña en salidas solo la información imprescindible.",
   q32: "Asignar y difundir las funciones del personal en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios) y formarlo periódicamente, incluidas las actuaciones dirigidas a las personas de alta vulnerabilidad (alumnado de hasta 6 años y personas con discapacidad).",
 };
 
@@ -194,6 +206,12 @@ const QUESTION_HELP = {
   q36: "Verifica que no existen canales privados entre adultos y menores ni grupos con familias fuera del control del centro; la AEPD los desaconseja.",
   q37: "Profundiza en la pregunta sobre ciberacoso: no basta con tener protocolo; debe resolver los supuestos digitales que identifica la guía de la AEPD.",
   q38: "Comprueba que la información del alumno no llega a quien un juez ha apartado de él.",
+  q39: "Comprueba que el Coordinador/a de Bienestar y el Delegado de Protección de Datos colaboran en la gestión de casos: uno protege al menor y el otro asesora sobre cómo tratar y comunicar sus datos.",
+  q40: "Comprueba que las imágenes del alumnado no quedan en dispositivos personales, fuera del control del centro.",
+  q41: "Verifica que la videovigilancia no sustituye a la vigilancia por personas ni invade la intimidad del alumnado. Si el centro no tiene cámaras, el control se da por cumplido.",
+  q42: "Comprueba que las herramientas de detección del acoso no exponen datos sensibles del alumnado.",
+  q43: "Verifica que la IA se usa con herramientas autorizadas por el responsable, sin datos del alumnado en servicios abiertos.",
+  q44: "Comprueba que quien cuida del alumno conoce lo imprescindible de su salud, y nadie más.",
 };
 
 // Responsable del cumplimiento de cada obligación (quién RINDE CUENTAS de que el
@@ -239,6 +257,12 @@ const QUESTION_RESPONSIBLE = {
   q36: "Titularidad (con Dirección)",
   q37: "Coordinador/a de Bienestar (con DPD)",
   q38: "Secretaría (con Dirección)",
+  q39: "Coordinador/a de Bienestar (con DPD)",
+  q40: "Dirección (con Jefatura de estudios)",
+  q41: "Titularidad (con DPD)",
+  q42: "Coordinador/a de Bienestar (con Jefatura de estudios)",
+  q43: "Titularidad (con DPD)",
+  q44: "Secretaría (con Jefatura de estudios)",
 };
 
 // Referencia normativa PRECISA de cada pregunta, con el artículo cuando es
@@ -285,6 +309,12 @@ const QUESTION_NORMS = {
   q36: "RGPD, art. 5.1.f (confidencialidad); LOPIVI (LO 8/2021), entornos seguros (artículo a verificar); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
   q37: "LOPIVI (LO 8/2021), art. 34 (protocolos de actuación); Reglamento (UE) 2024/1689 de Inteligencia Artificial, art. 5, modificado por el Reglamento (UE) 2026/1744; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
   q38: "Código Civil, art. 156 (patria potestad; a verificar); LO 1/2004, art. 63 (protección de datos de las víctimas); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VII.",
+  q39: "LOPIVI (LO 8/2021), art. 35; RGPD, art. 39 (funciones del Delegado de Protección de Datos); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. II.K.",
+  q40: "RGPD, arts. 5.1.f y 32 (confidencialidad y seguridad); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VI.",
+  q41: "LOPDGDD (LO 3/2018), art. 22 (videovigilancia) y art. 89 (control laboral); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VI.",
+  q42: "RGPD, arts. 5.1.c y 9 (minimización y categorías especiales); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. V.",
+  q43: "RGPD, arts. 22 y 28; Reglamento (UE) 2024/1689 de Inteligencia Artificial, arts. 5 y 26 y anexo III.3; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
+  q44: "RGPD, art. 9.2 (datos de salud); LOE, disposición adicional 23.ª; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdos. V y VII.",
 };
 
 // Devuelve la ficha completa de una pregunta: número, texto, propósito,
@@ -363,6 +393,12 @@ const DEFAULT_WEIGHTS = {
     q36: { profesorado: 50, nodocente: 30, direccion: 20 },    // canales de comunicación del centro
     q37: { profesorado: 40, coordinador: 35, jefatura: 25 },   // protocolo digital
     q38: { nodocente: 50, profesorado: 50 },                   // resoluciones judiciales sobre progenitores
+    q39: { coordinador: 50, dpd: 25, direccion: 25 },          // colaboración coordinador–DPD
+    q40: { profesorado: 50, nodocente: 30, jefatura: 20 },     // imágenes solo con dispositivos del centro
+    q41: { nodocente: 40, dpd: 30, direccion: 30 },            // videovigilancia
+    q42: { profesorado: 40, coordinador: 35, jefatura: 25 },   // sociogramas y encuestas
+    q43: { profesorado: 50, dpd: 25, titularidad: 25 },        // norma de uso de IA
+    q44: { profesorado: 40, nodocente: 35, jefatura: 25 },     // datos de salud
   },
 };
 
