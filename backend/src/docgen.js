@@ -53,7 +53,7 @@ const MARCO_ESTATAL = [
    "Acreditar mediante certificación negativa del Registro Central de Delincuentes Sexuales y de Trata la aptitud para trabajos habituales con menores.",
    "Titularidad, RR. HH., proveedores y entidades que aportan personal.",
    "Contratación o asignación irregular; responsabilidad in eligendo / in vigilando.",
-   "Certificados negativos; registro de verificación y renovaciones; cláusulas contractuales."],
+   "Certificados negativos verificados antes de la incorporación (la norma no fija caducidad); registro centralizado; cláusulas contractuales y convenios de prácticas."],
   ["LOPJM — LO 1/1996 (reformada en 2015)",
    "Protección jurídica del menor; interés superior (art. 2); deber de comunicar situaciones de riesgo o desamparo (art. 13).",
    "Administraciones, centros y profesionales.",
@@ -81,9 +81,19 @@ const MARCO_ESTATAL = [
    "Expediente del incidente; informe de la dirección; trazabilidad de medidas."],
   ["RGPD (UE) 2016/679 y LOPDGDD (LO 3/2018)",
    "Licitud, minimización y seguridad del tratamiento; protección reforzada de datos de menores y de categorías especiales.",
-   "Titularidad como responsable del tratamiento; DPD si procede.",
-   "Sanciones; vulneración de confidencialidad; revictimización.",
-   "Registro de actividades (RAT); EIPD; contratos de encargo (art. 28)."],
+   "Responsable del tratamiento: la Administración educativa en centros públicos y la entidad titular en privados y concertados. Delegado de Protección de Datos obligatorio en todo centro docente (art. 34.1.b LOPDGDD).",
+   "Sanciones (multa en privados y concertados; apercibimiento en públicos, art. 77 LOPDGDD); vulneración de confidencialidad; revictimización.",
+   "Registro de actividades (RAT); EIPD; contratos de encargo (art. 28); designación del DPD comunicada a la autoridad de control."],
+  ["Guía AEPD de protección de datos en el ámbito educativo (noviembre de 2026)",
+   "Criterio de la autoridad de control para aplicar el RGPD y la LOPDGDD en centros: imágenes del alumnado, canales de comunicación, comunicación de datos a autoridades y colaboración entre el Coordinador/a de Bienestar y el DPD. No crea obligaciones nuevas.",
+   "Administraciones educativas, titularidad, dirección y personal.",
+   "Actuar contra el criterio publicado del supervisor; mayor exposición ante una reclamación.",
+   "Autorizaciones de imagen por canal; norma de comunicación; registro de comunicaciones a autoridades."],
+  ["Reglamento (UE) 2024/1689 de Inteligencia Artificial (mod. Reglamento (UE) 2026/1744)",
+   "Prohíbe determinados usos de la IA —entre ellos, el reconocimiento de emociones del alumnado y, desde el 2 de diciembre de 2026, los sistemas que generan material íntimo no consentido o de abuso sexual infantil— y califica de alto riesgo usos educativos como la admisión o la evaluación del aprendizaje.",
+   "Titularidad o Administración educativa como responsable del despliegue; proveedores de las herramientas.",
+   "Uso de sistemas prohibidos; incumplimiento de las obligaciones de alto riesgo (aplicables, con carácter general, desde el 2 de diciembre de 2027).",
+   "Norma de uso de IA; herramientas autorizadas; supervisión humana de las decisiones."],
   ["Ley 2/2023 — protección de informantes",
    "Sistema interno de información y protección frente a represalias de quienes comunican infracciones.",
    "Entidades públicas y privadas en su ámbito de aplicación (verificar umbral).",
@@ -104,11 +114,11 @@ const MARCO_ESTATAL = [
    "Centro y personal en su relación con víctimas menores.",
    "Revictimización; trato inadecuado a la víctima.",
    "Protocolo de escucha única; registro de derivaciones."],
-  ["RD 393/2007 — Norma Básica de Autoprotección",
-   "Plan de Autoprotección en centros docentes destinados a personas que no puedan evacuar por sus propios medios (Anexo I.e, sin umbral) y en centros con ocupación ≥ 2.000 personas o altura de evacuación ≥ 28 m; las CCAA pueden extender la exigencia (art. 2.2).",
+  ["Directriz Básica de Autoprotección — Orden INT/1068/2026 (sustituye al RD 393/2007)",
+   "Plan de Autoprotección obligatorio en centros docentes a los que asistan 50 o más personas que no pueden evacuar por sus propios medios (Anexo I, apdo. 2.D.1); valoración de riesgos en los demás (apdo. 2.D.2) y, en todo caso, protocolos de evacuación y emergencia. Los niños de hasta 6 años son personas de alta vulnerabilidad (Anexo V); las CCAA pueden fijar umbrales más restrictivos.",
    "Titularidad del centro (y Administración educativa en públicos).",
-   "Sanción administrativa (art. 9, en relación con la Ley 17/2015); responsabilidad agravada ante una emergencia.",
-   "Plan de Autoprotección registrado; actas de simulacro anual; designación de equipos de emergencia."],
+   "Sanción administrativa (Ley 17/2015 del Sistema Nacional de Protección Civil); responsabilidad agravada ante una emergencia.",
+   "Plan de Autoprotección (registrado cuando sea exigible); actas de simulacro anual; designación de equipos de emergencia."],
   ["Normativa autonómica y sectorial",
    "Protocolos autonómicos de acoso, convivencia y violencia; normas de transporte, comedores, actividades deportivas y salidas.",
    "Centro, Administración autonómica, proveedores.",
@@ -130,6 +140,10 @@ const ACTORES = [
    "Referente de protección; impulsar formación y protocolos; coordinar casos (art. 35 LOPIVI).",
    "Disciplinaria/laboral; soporte a la responsabilidad del centro.", "Alta",
    "Acta de designación; plan de actuación; bitácora de casos; formación acreditada."],
+  ["Delegado/a de Protección de Datos",
+   "Asesorar y supervisar el cumplimiento en protección de datos; asesorar al Coordinador/a de Bienestar en los casos con datos sensibles (comunicaciones a autoridades, conservación de documentación); interlocución con la autoridad de control.",
+   "Ejerce sus funciones con independencia; no puede ser cesado ni sancionado por ejercerlas (art. 36.2 LOPDGDD).", "Media",
+   "Designación comunicada a la autoridad de control; contacto publicado; consultas e informes registrados."],
   ["Equipo docente",
    "Vigilancia y custodia; detección; deber de comunicación cualificado (arts. 15-16).",
    "Disciplinaria/laboral; penal por omisión en casos graves.", "Alta",
@@ -214,6 +228,7 @@ const POLITICAS = [
   ["Protocolo de acoso escolar y ciberacoso", "Actuar de forma estructurada ante acoso entre iguales y en entornos digitales.", "Dirección / tutoría / orientación", "Expedientes de caso; seguimiento"],
   ["Protocolo ante sospecha de abuso sexual o violencia grave", "Comunicación inmediata, protección y no revictimización (escucha única).", "Dirección / Titularidad", "Expediente reservado; registro de comunicaciones"],
   ["Protocolo de comunicación con familias", "Ordenar la información a tutores legales respetando confidencialidad y custodia.", "Dirección / tutorías", "Registro de avisos; autorizaciones"],
+  ["Protocolo de imagen y comunicación digital", "Regular las autorizaciones de imagen por canal, el uso de dispositivos del centro, los canales oficiales de comunicación con alumnado y familias y la retirada urgente de contenidos difundidos.", "Dirección / Coordinador/a (con DPD)", "Autorizaciones por canal; norma de comunicación; registro de incidencias y de comunicaciones a la AEPD"],
   ["Protocolo de coordinación con servicios sociales y autoridades", "Asegurar derivaciones ágiles y trazables con interlocutores definidos.", "Dirección / Coordinador/a", "Registro de derivaciones y respuestas"],
   ["Protocolo de extraescolares, excursiones y transporte", "Garantizar custodia, ratios y seguridad fuera del aula.", "Dirección / responsables de actividad", "Planes de salida; autorizaciones; ratios"],
   ["Procedimiento de selección y control de personal y proveedores", "Evitar la incorporación de personas no aptas (verificación art. 57; cláusulas LOPIVI).", "Titularidad / RR. HH.", "Registro de certificados; contratos con cláusulas"],
@@ -227,11 +242,12 @@ const POLITICAS = [
 const CONTROLES = [
   ["Plan de formación anual obligatorio", "Preventivo", "R03, R20", "Coordinador/a", "Anual", "Actas, certificados", "Alta"],
   ["Sensibilización del alumnado (buen trato, digital)", "Preventivo", "R06, R08", "Tutorías", "Trimestral", "Programación y registros", "Media"],
-  ["Verificación del certificado de delitos sexuales (art. 57)", "Preventivo", "R09, R15", "RR. HH.", "Previa y anual", "Registro de certificados", "Alta"],
+  ["Verificación del certificado de delitos sexuales (art. 57)", "Preventivo", "R09, R15", "RR. HH.", "Previa a la incorporación", "Registro de certificados", "Alta"],
   ["Homologación de proveedores con cláusulas LOPIVI", "Preventivo", "R10, R14", "Administración", "Por contrato / anual", "Contratos y check-list", "Alta"],
   ["Mapa de vigilancia y ratios (patios, transiciones)", "Preventivo", "R16, R08", "Jefatura de estudios", "Mensual", "Cuadrantes de turnos", "Alta"],
   ["Planes de salida y autorizaciones", "Preventivo", "R13, R10", "Responsable de salida", "Por actividad", "Plan y autorizaciones", "Media"],
-  ["Norma de uso de TIC y dispositivos", "Preventivo", "R06, R19", "Responsable TIC", "Anual", "Norma firmada", "Media"],
+  ["Norma de uso de TIC y dispositivos", "Preventivo", "R06, R19, R25", "Responsable TIC", "Anual", "Norma firmada", "Media"],
+  ["Autorizaciones de imagen por canal y retirada urgente de contenidos (Canal prioritario AEPD)", "Preventivo", "R25", "Dirección / Coordinador/a", "Anual y por caso", "Registro de autorizaciones y de comunicaciones a la AEPD", "Alta"],
   ["Plan de Autoprotección, simulacro anual y equipos de emergencia", "Preventivo", "R24", "Titularidad / Dirección", "Anual", "Plan registrado; actas de simulacro", "Alta"],
   ["Supervisión documentada por la dirección", "Detectivo", "R04, R21", "Dirección", "Mensual", "Actas de supervisión", "Alta"],
   ["Canal de comunicación/denuncia accesible", "Detectivo", "R04, R07, R09", "Responsable del canal", "Continuo", "Registro confidencial", "Alta"],
@@ -285,7 +301,7 @@ const FASES = [
 // --- Parte IV · 19. Cuadro de indicadores ---
 const INDICADORES = [
   ["% de personal formado", "Cumplimiento", "Formados / total plantilla", "≥ 95 %", "Anual", "Registros de formación"],
-  ["% personal con certificado vigente (art. 57)", "Cumplimiento", "Con certificado / total con contacto", "100 %", "Anual", "Registro de certificados"],
+  ["% personal con certificado verificado (art. 57)", "Cumplimiento", "Verificados antes de la incorporación / total con contacto", "100 %", "Anual", "Registro de certificados"],
   ["% de protocolos aprobados y vigentes", "Cumplimiento", "Aprobados / previstos", "100 %", "Anual", "Control de versiones"],
   ["% de proveedores con cláusulas LOPIVI", "Cumplimiento", "Evaluados / total", "≥ 90 %", "Anual", "Check-list de proveedores"],
   ["% de expedientes documentales completos", "Cumplimiento", "Completos / total", "≥ 95 %", "Semestral", "Índice documental"],
@@ -310,7 +326,7 @@ const AUTOEVAL = [
   "¿Hay un código de conducta firmado por todo el personal y los terceros?",
   "¿Dispone el centro de protocolos frente a la violencia, el acoso y el ciberacoso?",
   "¿Existe un protocolo específico ante sospecha de abuso sexual o violencia grave?",
-  "¿Todo el personal con contacto con menores tiene certificado negativo vigente (art. 57)?",
+  "¿Todo el personal con contacto habitual con menores aportó el certificado negativo antes de incorporarse (art. 57)?",
   "¿Se verifica el certificado también para proveedores, monitores y voluntariado?",
   "¿Existe un canal de comunicación/denuncia accesible y difundido?",
   "¿Conoce el personal el deber de comunicación y cómo y a quién comunicar?",
@@ -318,13 +334,13 @@ const AUTOEVAL = [
   "¿Hay un plan de formación anual con registro de asistencia?",
   "¿Están definidos los ratios y la vigilancia en patios, comedor, transporte y salidas?",
   "¿Se gestionan los datos personales con base jurídica, seguridad y confidencialidad?",
-  "¿Está designado un DPD o evaluada su necesidad?",
+  "¿Tiene el centro Delegado de Protección de Datos designado y con contacto conocido por el personal?",
   "¿Existen cauces definidos con servicios sociales, FCSE y Fiscalía de Menores?",
   "¿Se realiza al menos una auditoría/revisión interna anual?",
   "¿Se celebra una revisión por la dirección con decisiones documentadas?",
   "¿Se cierran las acciones correctivas en plazo?",
   "¿Existe un plan de gestión de crisis y comunicación?",
-  "¿Dispone el centro de Plan de Autoprotección implantado, con simulacro de evacuación anual registrado (RD 393/2007)?",
+  "¿Dispone el centro de Plan de Autoprotección implantado, con simulacro de evacuación anual registrado (Directriz Básica de Autoprotección, Orden INT/1068/2026)?",
 ];
 
 /* ================================================================== *
@@ -364,6 +380,12 @@ function buildDocxBuffer(center, interviews, overrides, weights) {
   const byCode = {}; risks.forEach((r) => { byCode[r.code] = r; });
 
   const tipoLabel = { publica: "pública", concertada: "concertada", privada: "privada" }[center.tipo] || "—";
+  // Responsable del tratamiento y régimen sancionador en protección de datos,
+  // según la titularidad (Guía AEPD, nov. 2026, apdo. II.F).
+  const esPublico = center.tipo === "publica";
+  const regimenDatos = esPublico
+    ? "Responsable del tratamiento: la Administración educativa de la que depende el centro; el centro trata los datos bajo su autoridad (art. 29 RGPD). Ante una infracción, la autoridad de control no impone multa: dicta apercibimiento, ordena medidas correctoras y puede proponer actuaciones disciplinarias (art. 77 LOPDGDD)."
+    : "Responsable del tratamiento: la entidad titular del centro. Ante una infracción se aplica el régimen sancionador general, que incluye multas (art. 83 RGPD; arts. 70 y ss. LOPDGDD).";
   const fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
 // ---------- estilo ----------
@@ -545,7 +567,7 @@ const resumen = [
   p(critHigh.length ? "Riesgos prioritarios: " + critHigh.slice(0, 8).map((r) => `${r.code} (${BAND[r.band].label.toLowerCase()})`).join(", ") + ". El detalle y su justificación figuran en la Parte II; los controles asociados, en el apartado 15." : "No se han detectado riesgos altos o críticos con los datos actuales.", { before: 80, after: 120, italics: true }),
   h2("Prioridades inmediatas de todo centro educativo"),
   bullet("Designar y capacitar al Coordinador/a de Bienestar y Protección y comunicar su existencia a la comunidad educativa."),
-  bullet("Verificar que todo el personal y los terceros con contacto habitual con menores cuentan con certificación negativa vigente del Registro Central de Delincuentes Sexuales."),
+  bullet("Verificar que todo el personal y los terceros con contacto habitual con menores han aportado, antes de su incorporación, la certificación negativa del Registro Central de Delincuentes Sexuales."),
   bullet("Aprobar o actualizar la Política de Protección de la Infancia, el Código de Conducta y los protocolos de actuación frente a la violencia y el acoso."),
   bullet("Activar un canal de comunicación/denuncia accesible y un procedimiento de actuación ante indicios con trazabilidad documental."),
   bullet("Planificar la formación anual y registrar todas las evidencias (asistencia, actas, comunicaciones, decisiones)."),
@@ -568,7 +590,7 @@ const sec1 = [
   h2("1.2. Cómo se calcula la probabilidad (P)"),
   p("La probabilidad no se fija de forma subjetiva: se deduce del grado de implantación de los controles que declaran las entrevistas. A cada control (pregunta) se le asigna un valor según la respuesta —Sí (control implantado) = 1; Parcial = 0,5; No = 0; No sé = 0,15, tratado como control prácticamente inexistente porque un control que el personal desconoce no protege—. Para cada riesgo se calcula una media ponderada (véase el apartado 1.4) de los valores de todas las respuestas a las preguntas que lo cubren, obteniendo un índice de cobertura de control de 0 a 1; ese índice se traduce a una escala de probabilidad de 1 a 5 de forma inversa (a mayor cobertura, menor probabilidad), mediante la fórmula P = 5 − cobertura × 4, redondeada al entero más cercano. En términos prácticos: cuantas más respuestas «No», «Parcial» o «No sé» acumula un riesgo, mayor es su probabilidad estimada.", { after: 100 }),
   h2("1.3. Cómo se determina el impacto (I)"),
-  p("El impacto es una valoración experta previa y estable de cada riesgo, en una escala de 1 a 5, según la gravedad de sus consecuencias jurídicas (responsabilidad civil, penal, administrativa o patrimonial), del daño potencial para el menor y de la exposición reputacional del centro. No depende de las respuestas de las entrevistas —por eso un riesgo puede tener un impacto alto aunque el control esté bien implantado—: lo que cambia con las entrevistas es la probabilidad, no el impacto. La única excepción es el riesgo de autoprotección (R24), cuyo impacto sube a 5 cuando el centro entra en el ámbito del RD 393/2007, por tratarse entonces de una obligación legal directa y sancionable. El nivel de riesgo resulta de multiplicar probabilidad por impacto (P × I) y determina la banda (bajo, medio, alto o crítico).", { after: 100 }),
+  p("El impacto es una valoración experta previa y estable de cada riesgo, en una escala de 1 a 5, según la gravedad de sus consecuencias jurídicas (responsabilidad civil, penal, administrativa o patrimonial), del daño potencial para el menor y de la exposición reputacional del centro. No depende de las respuestas de las entrevistas —por eso un riesgo puede tener un impacto alto aunque el control esté bien implantado—: lo que cambia con las entrevistas es la probabilidad, no el impacto. La única excepción es el riesgo de autoprotección (R24), cuyo impacto sube a 5 cuando el centro está obligado a disponer de Plan de Autoprotección por la Directriz Básica de Autoprotección (Orden INT/1068/2026), por tratarse entonces de una obligación legal directa y sancionable. El nivel de riesgo resulta de multiplicar probabilidad por impacto (P × I) y determina la banda (bajo, medio, alto o crítico).", { after: 100 }),
   h2("1.4. Ponderación de las respuestas y respuestas divergentes"),
   p("No todas las respuestas pesan necesariamente igual. Para cada pregunta se define un reparto de influencia: qué porcentaje del resultado aporta cada rol que la contesta, de modo que ese reparto siempre suma 100%. El criterio no es jerárquico —no se da más valor a quien ocupa un puesto superior—, sino de proximidad al control: quien ejecuta un control en el día a día suele conocer mejor si está realmente implantado. El caso típico es la difusión de un protocolo: que esté «difundido» lo acredita mejor el profesorado que debe aplicarlo que la dirección que lo aprobó; por eso, en esas preguntas, el «No» o el «No sé» del profesorado pesa más que el «Sí» de la dirección. Así, si un control existe sobre el papel pero no ha llegado a quien debe aplicarlo, la probabilidad refleja ese riesgo real en lugar de diluirlo.", { after: 80 }),
   p("El reparto por defecto es un punto de partida razonado y puede personalizarse por el consultor para cada centro. Cuando dos roles responden de forma divergente a un mismo control, la contradicción no se descarta ni se promedia sin más: además de entrar en la media ponderada, se marca como discrepancia y se detalla en el apartado 9, para que el centro la verifique en campo.", { after: 80 }),
@@ -580,9 +602,9 @@ const sec1 = [
         return [q, inflStr(qid)];
       }), { zebra: true }),
   ] : [
-    p("Este diagnóstico usa el reparto de influencia por defecto en todas las preguntas. El reparto completo de las 32 preguntas figura en el Anexo B.", { size: 17, after: 20, before: 20, italics: true, color: "595959" }),
+    p(`Este diagnóstico usa el reparto de influencia por defecto en todas las preguntas. El reparto completo de las ${E.QUESTIONS.length} preguntas figura en el Anexo B.`, { size: 17, after: 20, before: 20, italics: true, color: "595959" }),
   ]),
-  note("La ponderación afecta a la probabilidad (P), no al impacto (I). La cuota de influencia de cada rol es su peso dividido entre la suma de los pesos de quienes contestan la pregunta, por lo que las cuotas siempre suman el 100% (el reparto completo de las 32 preguntas figura en el Anexo B). Los repartos son criterio metodológico orientativo, no un juicio sobre la fiabilidad de las personas."),
+  note(`La ponderación afecta a la probabilidad (P), no al impacto (I). La cuota de influencia de cada rol es su peso dividido entre la suma de los pesos de quienes contestan la pregunta, por lo que las cuotas siempre suman el 100% (el reparto completo de las ${E.QUESTIONS.length} preguntas figura en el Anexo B). Los repartos son criterio metodológico orientativo, no un juicio sobre la fiabilidad de las personas.`),
   h2("1.5. Supuestos declarados"),
   bullet("Se asume un centro educativo que atiende a alumnado menor de edad en enseñanzas no universitarias."),
   bullet("La numeración de algunos artículos del capítulo educativo de la LOPIVI y los protocolos de acoso/convivencia dependen de desarrollo normativo y de cada CCAA: se citan de forma prudente y deben verificarse."),
@@ -598,7 +620,7 @@ const sec2 = [
   bullet([{ text: "Por actividades: ", bold: true }, "lectivas, complementarias y extraescolares; comedor y transporte; excursiones, salidas, campamentos y viajes; actividades deportivas y acuáticas; y actividades digitales (entornos virtuales, comunicaciones telemáticas, dispositivos y redes)."]),
   bullet([{ text: "Ámbito espacial: ", bold: true }, "dentro del recinto escolar y fuera de él cuando subsiste un deber de vigilancia, custodia, organización, prevención o reacción (salidas, transporte, ciberacoso conectado con la convivencia escolar)."]),
   bullet([{ text: "Ámbito relacional: ", bold: true }, "interacción con ayuntamientos, Administración educativa, Inspección, servicios sociales, FCSE, Fiscalía de Menores, autoridades judiciales y entidades colaboradoras."]),
-  bullet([{ text: "Límites: ", bold: true }, "no regula el régimen interno de personal más allá de su conexión con la protección del menor; no sustituye los protocolos autonómicos oficiales (los integra y, en caso de conflicto, prevalece la norma oficial); no constituye dictamen jurídico."]),
+  bullet([{ text: "Límites: ", bold: true }, "no regula el régimen interno de personal más allá de su conexión con la protección del menor; no sustituye los protocolos autonómicos oficiales (los integra y, en caso de conflicto, prevalece la norma oficial); no constituye dictamen jurídico. En protección de datos solo evalúa los puntos en que se cruza con la protección del menor; el resto corresponde al Delegado de Protección de Datos del centro."]),
   note("La calificación de la responsabilidad (patrimonial, civil, penal) depende de la titularidad y de las circunstancias: debe validarse caso a caso. Este modelo no atribuye responsabilidad automática a ningún actor."),
 ];
 
@@ -611,6 +633,7 @@ const sec3 = [
     [1750, 2450, 1550, 1900, 1988],
     MARCO_ESTATAL
   ),
+  p("Protección de datos: este modelo evalúa solo los puntos en que la protección de datos se cruza con la protección del menor (imágenes, canales de comunicación, comunicación de datos a autoridades, colaboración entre el Coordinador/a de Bienestar y el DPD), conforme a los criterios de la Guía AEPD de protección de datos en el ámbito educativo (noviembre de 2026). El resto de obligaciones —registro de actividades, evaluaciones de impacto, contratos de encargo, seguridad de los sistemas y ejercicio de derechos— corresponde al Delegado de Protección de Datos del centro, al que se remiten.", { before: 100, after: 80 }),
   note("La normativa autonómica y los protocolos de cada Consejería de Educación son de aplicación directa y, en muchas actuaciones, prevalente; su denominación, numeración y vigencia varían por comunidad autónoma y deben verificarse. La cobertura normativa alcanzada por las entrevistas de este centro se muestra en el apartado 12."),
 ];
 
@@ -636,11 +659,17 @@ const datosRows = [
   ["Entrevistas realizadas", String(interviews.length)],
   ["Niveles entrevistados", Object.keys(porRol).length ? Object.keys(porRol).map((r) => `${E.roleShort(r)} (${porRol[r]})`).join(", ") : "—"],
   ["Fecha del informe", fecha],
+  ["Protección de datos", regimenDatos],
   ...(rd393 ? [
-    ["Ocupación total (RD 393/2007)", `${rd393.occupancy} persona(s) (alumnado + personal + otras personas habituales)`],
-    ["Plan de Autoprotección exigible (RD 393/2007)", rd393.applies
-      ? "SÍ — " + rd393.reasons.join("; ") + ". Véase el riesgo R24."
-      : "No se alcanzan los supuestos del Anexo I.e con los datos actuales; siguen siendo exigibles medidas de emergencia y simulacros (normativa laboral, educativa y autonómica)."],
+    ["Ocupación habitual", `${rd393.occupancy} persona(s) (alumnado + personal + otras personas habituales)`],
+    ["Personas que no pueden evacuar por sus propios medios", rd393.nonSelfEvacuable == null
+      ? "Dato pendiente."
+      : `${rd393.nonSelfEvacuable}. Criterio aplicado: todo el alumnado de 0 a 6 años se computa como no autoevacuable (Anexo V).`],
+    ["Plan de Autoprotección (Directriz Básica, Orden INT/1068/2026)", rd393.status === "obligado"
+      ? "OBLIGATORIO — " + (rd393.reasons || []).join("; ") + ". Véase el riesgo R24."
+      : rd393.status === "dato_pendiente"
+        ? "Sin determinar: " + (rd393.reasons || []).join("; ") + "."
+        : "No obligatorio por el apdo. 2.D.1 con los datos actuales: " + (rd393.reasons || []).join("; ") + ". " + (rd393.notes || []).filter((n) => !/^Criterio aplicado/.test(n)).join(" ")],
   ] : []),
 ];
 const sec5 = [
@@ -682,7 +711,7 @@ const sec7 = [
   ...(unratedList.length ? [p("Riesgos aún no evaluados (sin respuestas que cubran sus controles): " + unratedList.join(", ") + ".", { before: 80, size: 16, italics: true, color: "595959" })] : []),
 ];
 
-// 8. Fichas de los 23 riesgos (justificación + situación del centro)
+// 8. Fichas de los riesgos (justificación + situación del centro)
 function fichaRiesgo(r, i) {
   const j = J.RISK_JUSTIFICATIONS[r.code];
   const isRated = r.status === "rated";
@@ -700,6 +729,7 @@ function fichaRiesgo(r, i) {
     out.push(labeled("Consecuencias", j.consecuencias));
     out.push(labeled("Obligación normativa", j.obligacion));
     out.push(labeled("Impacto en el centro y en los menores", j.impacto));
+    if (["R18", "R19", "R25"].includes(r.code)) out.push(labeled("Régimen aplicable a su centro", regimenDatos));
   }
   if (isRated) {
     if (r.actions && r.actions.length) {
@@ -722,8 +752,8 @@ const sec8 = [
 const discrepancias = risks.flatMap((r) => r.discrepancies.map((d) => ({ code: r.code, ...d })));
 const sec9 = [
   h1("9. Discrepancias entre niveles jerárquicos"),
-  p("Como se explica en el apartado 1.4, todas las respuestas pesan por igual en el cálculo de la probabilidad, sin privilegiar a ningún nivel jerárquico. Cuando dos roles responden de forma divergente a un mismo control (por ejemplo, la dirección afirma que existe y el profesorado lo niega o lo desconoce), esa contradicción, además de computar en la media, se registra aquí como discrepancia. No es un error del diagnóstico, sino un hallazgo valioso: suele revelar que un control existe sobre el papel pero no ha llegado a quienes deben aplicarlo, o que su implantación es desigual. Cada discrepancia debe verificarse en campo antes de darla por resuelta. El cuadro siguiente enumera las divergencias detectadas, indicando para cada control qué respondió cada rol.", { after: 100 }),
-  ...(discrepancias.length ? discrepancias.slice(0, 10).map((d) =>
+  p("Como se explica en el apartado 1.4, cada respuesta pesa en el cálculo de la probabilidad según el reparto de influencia de su pregunta. Cuando dos roles responden de forma divergente a un mismo control (por ejemplo, la dirección afirma que existe y el profesorado lo niega o lo desconoce), esa contradicción, además de computar en la media ponderada, se registra aquí como discrepancia. No es un error del diagnóstico, sino un hallazgo valioso: suele revelar que un control existe sobre el papel pero no ha llegado a quienes deben aplicarlo, o que su implantación es desigual. Cada discrepancia debe verificarse en campo antes de darla por resuelta. El cuadro siguiente enumera las divergencias detectadas, indicando para cada control qué respondió cada rol.", { after: 100 }),
+  ...(discrepancias.length ? discrepancias.map((d) =>
     bullet([{ text: d.code + " — ", bold: true }, `"${d.q}": ` + d.detail.map((x) => `${E.roleShort(x.role)} (${E.ANSWER_LABEL[x.raw]})`).join(" vs ")])
   ) : [p("No se detectan divergencias significativas entre roles.", { italics: true })]),
 ];
@@ -884,7 +914,7 @@ const sec21 = [
   h2("21.2. Puntos que requieren validación profesional"),
   bullet("Redacción y aprobación de políticas y protocolos: validación por abogacía especializada."),
   bullet("Encaje con el protocolo autonómico de acoso/convivencia y con la normativa sectorial (transporte, comedor, deporte): verificación con la Administración educativa."),
-  bullet("Tratamiento de datos y necesidad de DPD: validación por el delegado de protección de datos."),
+  bullet("Protección de datos fuera de la intersección con la protección del menor (registro de actividades, evaluaciones de impacto, contratos de encargo, ejercicio de derechos): ámbito del Delegado de Protección de Datos, obligatorio en todo centro docente (art. 34.1.b LOPDGDD)."),
   bullet("Aspectos laborales y disciplinarios: validación por asesoría laboral o servicio jurídico."),
   bullet("Calificación de responsabilidades concretas: análisis jurídico caso a caso."),
   h2("21.3. Cautelas sobre referencias normativas"),
@@ -909,14 +939,18 @@ const anexoA = [
   new Paragraph({ children: [new PageBreak()] }),
   h1("Anexo A. Cláusula informativa para las personas entrevistadas (arts. 13-14 RGPD)"),
   p("Modelo de texto que el centro debe facilitar a las personas participantes en las entrevistas del diagnóstico, antes de su realización. Debe completarse con los datos del centro y validarse por su delegado de protección de datos o asesoramiento jurídico.", { italics: true, after: 120 }),
-  labeled("Responsable del tratamiento", `${center.name || "[Nombre del centro]"} [completar: dirección postal, correo electrónico de contacto y, en su caso, datos del Delegado de Protección de Datos].`, { size: 20 }),
+  labeled("Responsable del tratamiento", esPublico
+    ? `[Administración educativa de la que depende ${center.name || "el centro"}: completar Consejería o Ministerio, dirección postal y correo electrónico], que actúa a través del centro. Delegado de Protección de Datos: [completar contacto del Delegado de la Administración educativa].`
+    : `${center.name || "[Nombre del centro]"} [completar: entidad titular, dirección postal, correo electrónico de contacto y datos del Delegado de Protección de Datos].`, { size: 20 }),
   labeled("Encargado del tratamiento", "La consultora que presta el servicio de diagnóstico actúa como encargada del tratamiento, en virtud del contrato de encargo suscrito conforme al art. 28 RGPD.", { size: 20 }),
   labeled("Finalidad", "Elaborar el diagnóstico de prevención de riesgos y compliance del centro (LOPIVI / ISO 37301:2021) a partir de las respuestas agregadas por nivel jerárquico. Las respuestas se utilizan para estimar riesgos organizativos; no se evalúa el desempeño individual de las personas participantes.", { size: 20 }),
   labeled("Datos tratados", "Nivel o rol profesional en el centro, respuestas al cuestionario y, en su caso, comentarios de texto libre asociados a las respuestas. Los comentarios no deben incluir datos personales propios ni de terceros (nombres, casos concretos identificables); si se detectan, serán eliminados.", { size: 20 }),
-  labeled("Base jurídica", "[Seleccionar y validar según el caso: cumplimiento de obligaciones legales del centro en materia de protección de la infancia (art. 6.1.c RGPD, en relación con la LO 8/2021); interés legítimo del centro en evaluar y mejorar su sistema de protección (art. 6.1.f RGPD); o consentimiento de la persona participante (art. 6.1.a RGPD) si así se articula la participación].", { size: 20 }),
+  labeled("Base jurídica", esPublico
+    ? "[Seleccionar y validar según el caso: cumplimiento de obligaciones legales en materia de protección de la infancia (art. 6.1.c RGPD, en relación con la LO 8/2021) o misión realizada en interés público (art. 6.1.e RGPD); o consentimiento de la persona participante (art. 6.1.a RGPD) si así se articula la participación. El interés legítimo (art. 6.1.f RGPD) no es aplicable a los tratamientos que realizan las autoridades públicas en el ejercicio de sus funciones]."
+    : "[Seleccionar y validar según el caso: cumplimiento de obligaciones legales del centro en materia de protección de la infancia (art. 6.1.c RGPD, en relación con la LO 8/2021); interés legítimo del centro en evaluar y mejorar su sistema de protección (art. 6.1.f RGPD), con la ponderación documentada; o consentimiento de la persona participante (art. 6.1.a RGPD) si así se articula la participación].", { size: 20 }),
   labeled("Destinatarios", "No se ceden datos a terceros, salvo obligación legal. El informe resultante muestra resultados agregados por nivel jerárquico y los comentarios de texto libre transcritos sin identificación nominal de su autor/a.", { size: 20 }),
   labeled("Conservación", "Los datos se conservarán durante la elaboración del diagnóstico y los plazos necesarios para atender responsabilidades derivadas; después se suprimirán o anonimizarán. [Completar con el plazo concreto definido por el centro].", { size: 20 }),
-  labeled("Derechos", "Puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad ante el responsable del tratamiento, y presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).", { size: 20 }),
+  labeled("Derechos", "Puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad ante el responsable del tratamiento, y presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) o, en su caso, ante la autoridad autonómica de protección de datos competente.", { size: 20 }),
   note("Este texto es un modelo orientativo. Antes de su uso debe completarse con los datos del centro, elegirse y justificarse la base jurídica adecuada y validarse por el delegado de protección de datos o asesoramiento jurídico. Si el diagnóstico incorpora comentarios de texto libre, se recomienda recordar a las personas participantes, en el propio formulario, que no incluyan datos personales."),
 ];
 
