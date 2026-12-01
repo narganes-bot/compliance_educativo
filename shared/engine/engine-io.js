@@ -2,18 +2,29 @@
 /* engine-io.js — copia de shared/engine/engine-io.js del repo */
 const E = require("./engine.js");
 
-const ENGINE_VERSION = "1.3.0";
+const ENGINE_VERSION = "1.4.0";
 const VALID_ANSWERS = new Set(["si", "parcial", "no", "ns"]);
 const QIDS = new Set(E.QUESTIONS.map((q) => q.id));
 const ROLE_IDS = new Set([...E.ROLES.map((r) => r.id), E.CONSULTANT_ROLE]);
 const OWNERSHIP = new Set(["publica", "concertada", "privada"]);
 const RISK_CODES = new Set(E.RISKS.map((r) => r.code));
 
+// Reduce un nombre a una forma breve para minimizar datos (RGPD), pero RESPETA
+// lo que el usuario ya ha escrito como iniciales. Solo reduce a iniciales cuando
+// detecta un nombre completo de verdad (varias palabras con longitud > 2).
 function toAlias(name) {
   if (!name) return "";
-  const parts = String(name).trim().split(/\s+/).slice(0, 3);
-  const initials = parts.map((p) => p.charAt(0).toUpperCase()).join(". ");
-  return initials ? initials + "." : "";
+  const s = String(name).trim().replace(/\s+/g, " ");
+  if (!s) return "";
+  // Ya parece iniciales (contiene puntos) o es corto: se respeta tal cual.
+  if (s.includes(".") || s.length <= 8) return s.slice(0, 40);
+  const words = s.split(" ");
+  // Varias palabras "de verdad" (nombre y apellidos): se reduce a iniciales.
+  if (words.length >= 2 && words.some((w) => w.length > 2)) {
+    return words.slice(0, 4).map((w) => w.charAt(0).toUpperCase()).join(". ") + ".";
+  }
+  // Una sola palabra (p. ej. un nombre de pila): se deja tal cual, acotada.
+  return s.slice(0, 40);
 }
 
 function normalizeInterview(iv) {
