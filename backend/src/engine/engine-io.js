@@ -2,7 +2,7 @@
 /* engine-io.js — copia de shared/engine/engine-io.js del repo */
 const E = require("./engine.js");
 
-const ENGINE_VERSION = "1.3.0";
+const ENGINE_VERSION = "1.4.0";
 const VALID_ANSWERS = new Set(["si", "parcial", "no", "ns"]);
 const QIDS = new Set(E.QUESTIONS.map((q) => q.id));
 const ROLE_IDS = new Set([...E.ROLES.map((r) => r.id), E.CONSULTANT_ROLE]);

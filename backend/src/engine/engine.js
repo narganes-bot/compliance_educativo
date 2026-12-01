@@ -4,6 +4,7 @@ const LAW_CATALOG = [
   { id: "lanzarote", label: "Convenio de Lanzarote", level: "Consejo de Europa" },
   { id: "budapest", label: "Convenio de Budapest", level: "Consejo de Europa" },
   { id: "dir2011", label: "Directiva 2011/93/UE", level: "Unión Europea" },
+  { id: "ria", label: "Reglamento (UE) 2024/1689 de Inteligencia Artificial", level: "Unión Europea" },
   { id: "lopivi", label: "LOPIVI (LO 8/2021)", level: "Estatal" },
   { id: "lopjm", label: "LOPJM (LO 1/1996)", level: "Estatal" },
   { id: "loe124", label: "LOE art. 124 (convivencia)", level: "Estatal" },
@@ -16,7 +17,7 @@ const LAW_CATALOG = [
   { id: "auton", label: "Protocolos autonómicos", level: "Autonómico" },
 ];
 const LAW_SHORT = {
-  cdn: "CDN", lanzarote: "Lanzarote", budapest: "Budapest", dir2011: "Dir. 2011/93/UE",
+  cdn: "CDN", lanzarote: "Lanzarote", budapest: "Budapest", dir2011: "Dir. 2011/93/UE", ria: "RIA",
   lopivi: "LOPIVI", lopjm: "LOPJM", loe124: "LOE 124", lo1_2004: "LO 1/2004",
   ley4_2015: "Ley 4/2015", rgpd: "RGPD", cc: "CC 1902-04", ley40: "Ley 40/2015", dba: "DB Autoprotección", auton: "Autonómica",
 };
@@ -62,6 +63,7 @@ const RISKS = [
   { code: "R22", title: "Deficiente coordinación con servicios sociales y autoridades", impact: 4, resp: "Coordinador/a / Dirección", laws: ["lopjm", "lopivi", "lo1_2004"] },
   { code: "R23", title: "Riesgos reputacionales e institucionales", impact: 4, resp: "Titularidad / Dirección", laws: [] },
   { code: "R24", title: "Ausencia o falta de implantación del Plan de Autoprotección y medidas de emergencia", impact: 4, resp: "Titularidad / Dirección", laws: ["dba", "auton"] },
+  { code: "R25", title: "Exposición indebida de la imagen y los datos del alumnado", impact: 4, resp: "Dirección / Coordinador/a", laws: ["rgpd", "lopivi"] },
 ];
 
 const QUESTIONS = [
@@ -73,8 +75,8 @@ const QUESTIONS = [
   { id: "q6", q: "¿El protocolo frente a violencia y acoso está operativo y se aplica?", roles: ["coordinador", "jefatura"], risks: ["R05"], laws: ["loe124"] },
   { id: "q7", q: "¿Existe protocolo de ciberacoso y una norma de uso de TIC?", roles: ["coordinador", "profesorado"], risks: ["R06"], laws: ["budapest"] },
   { id: "q8", q: "¿Hay protocolo ante sospecha de abuso con escucha única y no revictimización?", roles: ["direccion", "coordinador"], risks: ["R07", "R17"], laws: ["lopivi", "ley4_2015", "lanzarote"] },
-  { id: "q9", q: "¿Todo el personal con contacto con menores tiene certificado negativo vigente (art. 57)?", roles: ["titularidad", "nodocente"], risks: ["R15"], laws: ["lopivi"] },
-  { id: "q10", q: "¿Se verifica el certificado también de proveedores, monitores y voluntariado?", roles: ["nodocente", "direccion"], risks: ["R14", "R15"], laws: ["lopivi", "dir2011"] },
+  { id: "q9", q: "¿Todo el personal con contacto habitual con menores aportó el certificado negativo antes de incorporarse y el centro lo verificó (art. 57 LOPIVI)?", roles: ["titularidad", "nodocente"], risks: ["R15"], laws: ["lopivi"] },
+  { id: "q10", q: "¿Se verifica el certificado también de proveedores, monitores, voluntariado y alumnado en prácticas?", roles: ["nodocente", "direccion"], risks: ["R14", "R15"], laws: ["lopivi", "dir2011"] },
   { id: "q11", q: "¿Existe un canal de comunicación/denuncia accesible y difundido?", roles: ["direccion", "coordinador", "profesorado"], risks: ["R04"], laws: ["lopivi"] },
   { id: "q12", q: "¿El personal conoce el deber de comunicación y a quién comunicar?", roles: ["profesorado", "nodocente"], risks: ["R04"], laws: ["lopivi", "lopjm"] },
   { id: "q13", q: "¿Se registran y custodian las comunicaciones, decisiones y derivaciones?", roles: ["direccion", "coordinador", "nodocente"], risks: ["R21"], laws: ["ley40", "rgpd"] },
@@ -83,9 +85,9 @@ const QUESTIONS = [
   { id: "q16", q: "¿Existe protocolo de extraescolares y excursiones con ratios y seguros?", roles: ["direccion", "jefatura"], risks: ["R10", "R13"], laws: ["cc"] },
   { id: "q17", q: "¿El transporte escolar cuenta con acompañante y control de listas?", roles: ["nodocente"], risks: ["R11"], laws: ["auton"] },
   { id: "q18", q: "¿El comedor gestiona fichas de alergias y control de seguridad alimentaria?", roles: ["nodocente"], risks: ["R12"], laws: ["auton"] },
-  { id: "q19", q: "¿Los datos personales se tratan con base jurídica y medidas de seguridad?", roles: ["dpd", "nodocente"], risks: ["R19"], laws: ["rgpd"] },
+  { id: "q19", q: "¿Ha revisado el Delegado de Protección de Datos los tratamientos del sistema de protección (canal de comunicación, expedientes de casos, comunicaciones a autoridades)?", roles: ["dpd", "coordinador"], risks: ["R19"], laws: ["rgpd"] },
   { id: "q20", q: "¿Se controla el acceso a información sensible por necesidad de conocer?", roles: ["dpd", "direccion"], risks: ["R18"], laws: ["rgpd"] },
-  { id: "q21", q: "¿Está designado un DPD o evaluada su necesidad?", roles: ["titularidad", "dpd"], risks: ["R19"], laws: ["rgpd"] },
+  { id: "q21", q: "¿Tiene el centro un Delegado de Protección de Datos designado (en centros públicos, el de su Administración educativa), con contacto publicado y conocido por el personal?", roles: ["titularidad", "dpd"], risks: ["R19"], laws: ["rgpd"] },
   { id: "q22", q: "¿Existen cauces definidos con servicios sociales, FCSE y Fiscalía de Menores?", roles: ["direccion", "coordinador"], risks: ["R22"], laws: ["lopjm", "lopivi"] },
   { id: "q23", q: "¿Se realiza al menos una auditoría o revisión interna anual?", roles: ["titularidad", "direccion"], risks: ["R21", "R02"], laws: [] },
   { id: "q24", q: "¿Existe un plan de gestión de crisis y comunicación?", roles: ["titularidad", "direccion"], risks: ["R23"], laws: [] },
@@ -97,6 +99,19 @@ const QUESTIONS = [
   { id: "q30", q: "¿Dispone el centro de Plan de Autoprotección (o plan de emergencias) elaborado, actualizado y, cuando es exigible, registrado conforme a la Directriz Básica de Autoprotección (Orden INT/1068/2026) y la normativa autonómica?", roles: ["titularidad", "direccion"], risks: ["R24"], laws: ["dba", "auton"] },
   { id: "q31", q: "¿Se realiza al menos un simulacro de evacuación al año y se registran sus resultados e incidencias?", roles: ["direccion", "jefatura", "profesorado"], risks: ["R24"], laws: ["dba", "auton"] },
   { id: "q32", q: "¿El personal conoce sus funciones en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios)?", roles: ["profesorado", "nodocente"], risks: ["R24"], laws: ["dba"] },
+  // --- controles añadidos a partir de la Guía AEPD de protección de datos en el ámbito educativo (nov. 2026) ---
+  { id: "q33", q: "¿Sabe el centro que debe comunicar a la autoridad de protección de datos la difusión ilícita de datos o imágenes de un alumno, y cómo pedir su retirada urgente por el Canal prioritario de la AEPD?", roles: ["coordinador", "dpd", "direccion"], risks: ["R25"], laws: ["lopivi", "rgpd"] },
+  { id: "q34", q: "Cuando el centro comunica un caso a servicios sociales, Fuerzas y Cuerpos de Seguridad o Fiscalía, ¿envía solo los datos necesarios, por un canal seguro con el destinatario verificado, y deja constancia de lo pedido y lo entregado?", roles: ["coordinador", "nodocente", "direccion"], risks: ["R22", "R18"], laws: ["lopjm", "lopivi", "rgpd"] },
+  { id: "q35", q: "¿Se piden autorizaciones separadas para cada uso de la imagen del alumnado (web, redes sociales, revista) y se respeta a quien no autoriza sin excluirle de ninguna actividad?", roles: ["profesorado", "nodocente", "direccion"], risks: ["R25"], laws: ["rgpd"] },
+  { id: "q36", q: "¿Las comunicaciones del personal con el alumnado y con las familias se hacen solo por los canales del centro (plataforma, correo institucional), sin grupos de mensajería personales?", roles: ["profesorado", "nodocente", "direccion"], risks: ["R09", "R18"], laws: ["lopivi", "rgpd"] },
+  { id: "q37", q: "¿El protocolo de ciberacoso regula las grabaciones entre alumnos, los contenidos falsos o sexuales creados con IA y el acceso a móviles o redes del alumnado ante indicios de ciberacoso, sexting o grooming, con intervención del coordinador y del DPD?", roles: ["profesorado", "coordinador", "jefatura"], risks: ["R06", "R07", "R25"], laws: ["lopivi", "auton", "ria"] },
+  { id: "q38", q: "¿Conocen secretaría y tutores las resoluciones judiciales que limitan la información o el contacto de un progenitor (privación de patria potestad, orden de alejamiento, violencia de género) antes de dar información o entregar al alumno?", roles: ["nodocente", "profesorado"], risks: ["R16", "R22"], laws: ["lo1_2004", "rgpd"] },
+  { id: "q39", q: "¿El Coordinador/a de Bienestar consulta al Delegado de Protección de Datos cuando un caso exige comunicar o conservar datos sensibles del alumnado?", roles: ["coordinador", "dpd", "direccion"], risks: ["R03", "R18"], laws: ["lopivi", "rgpd"] },
+  { id: "q40", q: "¿El personal toma fotos o vídeos del alumnado solo con dispositivos del centro y nunca los guarda ni los comparte desde su móvil, mensajería o redes personales?", roles: ["profesorado", "nodocente", "jefatura"], risks: ["R25", "R09"], laws: ["rgpd"] },
+  { id: "q41", q: "Si el centro tiene cámaras, ¿están fuera de aulas en horario lectivo, aseos y vestuarios, señalizadas, con acceso limitado a las grabaciones y borrado en un mes? (Si no hay cámaras, responda Sí.)", roles: ["nodocente", "dpd", "direccion"], risks: ["R16", "R18"], laws: ["rgpd"] },
+  { id: "q42", q: "¿Los sociogramas y encuestas sobre acoso o convivencia tienen una finalidad definida, acceso limitado a quien interviene y son anónimos cuando no hace falta identificar a nadie?", roles: ["profesorado", "coordinador", "jefatura"], risks: ["R05", "R18"], laws: ["rgpd", "loe124"] },
+  { id: "q43", q: "¿Hay normas del centro que prohíban introducir datos del alumnado en herramientas de IA no autorizadas y que limiten el uso de IA por el alumnado a herramientas aprobadas, con cuentas del centro y adecuadas a su edad?", roles: ["profesorado", "dpd", "titularidad"], risks: ["R06", "R19"], laws: ["rgpd", "ria"] },
+  { id: "q44", q: "¿Los datos de salud del alumnado (alergias, medicación, necesidades de atención) están actualizados y al alcance solo del personal que los necesita, también en salidas y excursiones?", roles: ["profesorado", "nodocente", "jefatura"], risks: ["R12", "R13"], laws: ["rgpd", "auton"] },
 ];
 
 // Acción correctora recomendada para cada control (pregunta). Cuando un control
@@ -111,19 +126,19 @@ const QUESTION_ACTIONS = {
   q6: "Poner en funcionamiento el protocolo frente a la violencia y el acoso, designar responsables de su aplicación y registrar cada intervención y su seguimiento (art. 124 LOE y protocolo autonómico).",
   q7: "Aprobar un protocolo de ciberacoso y una norma de uso responsable de las TIC, e impartir educación digital al alumnado.",
   q8: "Implantar un protocolo específico ante sospecha de abuso sexual que garantice la escucha única, la comunicación inmediata a Fiscalía y a las Fuerzas y Cuerpos de Seguridad, y la no revictimización del menor.",
-  q9: "Verificar, antes del inicio de la relación y con renovación periódica, el certificado negativo del Registro Central de Delincuentes Sexuales de todo el personal con contacto habitual con menores, y mantener un registro centralizado (art. 57 LOPIVI).",
-  q10: "Extender la verificación del certificado negativo a proveedores, monitores y voluntariado, incluir cláusulas LOPIVI en los contratos y controlar la vigencia de los certificados.",
+  q9: "Verificar, antes del inicio de la relación, el certificado negativo del Registro Central de Delincuentes Sexuales de todo el personal con contacto habitual con menores, mantener un registro centralizado y pedir uno nuevo solo cuando haya circunstancias que lo justifiquen, con respeto a la proporcionalidad (art. 57 LOPIVI).",
+  q10: "Extender la verificación del certificado negativo a proveedores, monitores, voluntariado y alumnado en prácticas, incluir cláusulas LOPIVI en los contratos e incluir en los convenios de prácticas el deber de secreto y la prohibición de usar datos del alumnado en trabajos universitarios salvo anonimizados.",
   q11: "Habilitar un canal de comunicación y denuncia accesible para menores y adultos, difundirlo (cartelería, web) y garantizar la confidencialidad y el registro de las comunicaciones.",
   q12: "Formar a todo el personal en el deber de comunicación inmediata ante indicios de violencia, indicando con claridad a quién y cómo comunicar (arts. 15-16 LOPIVI).",
-  q13: "Implantar un procedimiento de registro y custodia de las comunicaciones, decisiones y derivaciones, con trazabilidad y plazos de conservación definidos.",
-  q14: "Aprobar un plan de formación anual obligatorio en protección a la infancia, con evaluación y registro de asistencia por perfil.",
+  q13: "Implantar un procedimiento de registro y custodia de las comunicaciones, decisiones y derivaciones, con trazabilidad, acceso restringido a quien interviene y plazos de conservación fijados con el Delegado de Protección de Datos.",
+  q14: "Aprobar un plan de formación anual obligatorio en protección a la infancia, incluida la protección de datos del alumnado (imágenes, comunicaciones, datos de salud y uso de IA), con evaluación y registro de asistencia por perfil.",
   q15: "Definir y documentar los ratios y turnos de vigilancia en patios, comedor, transporte y salidas, mediante un mapa de vigilancia y cuadrantes.",
-  q16: "Aprobar un protocolo de actividades extraescolares y salidas con evaluación de riesgos, ratios, autorizaciones, seguros y contactos de emergencia.",
+  q16: "Aprobar un protocolo de actividades extraescolares y salidas con evaluación de riesgos, ratios, autorizaciones, seguros y contactos de emergencia y, si se comunican datos a la entidad visitada o esta toma imágenes, con autorización previa que no condicione la participación.",
   q17: "Garantizar acompañante y control de listas en el transporte escolar conforme a la normativa autonómica, y registrar las incidencias.",
   q18: "Gestionar fichas de alergias e intolerancias y verificar el control de seguridad alimentaria (APPCC) del comedor, con supervisión suficiente del alumnado.",
-  q19: "Documentar el tratamiento de datos (registro de actividades), fijar su base jurídica y aplicar medidas de seguridad, con especial protección de los datos de menores (RGPD y LOPDGDD).",
+  q19: "Someter a revisión del Delegado de Protección de Datos los tratamientos del sistema de protección (canal de comunicación, expedientes de casos y comunicaciones a autoridades) y documentar sus recomendaciones; el resto de la protección de datos del centro corresponde a su ámbito.",
   q20: "Restringir el acceso a la información sensible según el principio de necesidad de conocer, con control de accesos y compromisos de confidencialidad firmados.",
-  q21: "Designar un Delegado de Protección de Datos o documentar la evaluación de su necesidad conforme al RGPD.",
+  q21: "Designar un Delegado de Protección de Datos, comunicarlo a la autoridad de control en el plazo de diez días y publicar sus datos de contacto; en centros públicos, identificar al de la Administración educativa y difundir su contacto al personal (art. 34 LOPDGDD).",
   q22: "Definir interlocutores y cauces de coordinación con los servicios sociales, las Fuerzas y Cuerpos de Seguridad y la Fiscalía de Menores, con formularios de derivación y registro de respuestas.",
   q23: "Programar al menos una auditoría o revisión interna anual del sistema, con informe de no conformidades y plan de acciones.",
   q24: "Elaborar un plan de gestión de crisis y comunicación, con portavocía definida y bitácora de actuación.",
@@ -134,6 +149,18 @@ const QUESTION_ACTIONS = {
   q29: "Aplicar los protocolos autonómicos vigentes de acoso, ciberacoso y maltrato, verificando su versión actualizada con la Consejería de Educación.",
   q30: "Elaborar, actualizar y —cuando sea exigible— registrar el Plan de Autoprotección conforme a la Directriz Básica de Autoprotección (Orden INT/1068/2026) y la normativa autonómica, integrándolo con las medidas de emergencia del centro.",
   q31: "Realizar al menos un simulacro de evacuación anual, registrar sus resultados e incidencias y adoptar las medidas de mejora que procedan.",
+  q33: "Incorporar a los protocolos la comunicación inmediata a la autoridad de protección de datos de los tratamientos ilícitos de datos del alumnado y el uso del Canal prioritario de la AEPD para retirar contenido sexual o violento (art. 35.2.j LOPIVI).",
+  q34: "Fijar un procedimiento para comunicar datos a servicios sociales, Fuerzas y Cuerpos de Seguridad y Fiscalía: solo los datos necesarios, verificación del solicitante, canal seguro y registro de la petición y de lo entregado.",
+  q35: "Recabar autorizaciones de imagen separadas por canal de difusión, registrar las negativas, comunicarlas a quien toma las imágenes y garantizar que no excluyen al alumno de ninguna actividad.",
+  q36: "Aprobar una norma de comunicación que limite el contacto del personal con el alumnado y las familias a los canales del centro e incluirla en el código de conducta.",
+  q37: "Ampliar el protocolo de ciberacoso para regular las grabaciones entre alumnos, los contenidos generados con IA y el acceso a dispositivos y redes del alumnado, con ponderación previa e intervención del Coordinador/a de Bienestar y del Delegado de Protección de Datos.",
+  q38: "Registrar en el expediente las resoluciones judiciales sobre patria potestad, custodia o alejamiento y avisar a secretaría y tutores antes de facilitar información o entregar al alumno.",
+  q39: "Establecer por escrito la colaboración entre el Coordinador/a de Bienestar y el Delegado de Protección de Datos en la gestión de casos: comunicaciones a autoridades, intercambio de información y conservación de la documentación.",
+  q40: "Prohibir el uso de dispositivos y cuentas personales para captar, guardar o difundir imágenes del alumnado y facilitar dispositivos del centro para ello.",
+  q41: "Retirar o reorientar las cámaras de aulas en horario lectivo, aseos y vestuarios; señalizarlas; limitar el acceso a las grabaciones y borrarlas en el plazo máximo de un mes.",
+  q42: "Definir la finalidad de cada sociograma o encuesta de convivencia, limitar el acceso a sus resultados y usar cuestionarios anónimos cuando no sea necesario identificar.",
+  q43: "Aprobar una norma de uso de la IA: herramientas autorizadas, prohibición de introducir datos del alumnado en servicios no autorizados, cuentas del centro y edad mínima.",
+  q44: "Actualizar cada curso las fichas de salud del alumnado, limitar su acceso al personal que lo necesita y entregar a quien acompaña en salidas solo la información imprescindible.",
   q32: "Asignar y difundir las funciones del personal en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios) y formarlo periódicamente, incluidas las actuaciones dirigidas a las personas de alta vulnerabilidad (alumnado de hasta 6 años y personas con discapacidad).",
 };
 
@@ -149,8 +176,8 @@ const QUESTION_HELP = {
   q6: "Comprueba que el protocolo frente a la violencia y el acoso no solo existe, sino que está operativo y se aplica.",
   q7: "Verifica que hay una respuesta estructurada ante el ciberacoso y una norma de uso de dispositivos y redes.",
   q8: "Comprueba el protocolo específico ante sospecha de abuso sexual, con escucha única, comunicación inmediata y no revictimización.",
-  q9: "Verifica que todo el personal con contacto habitual con menores tiene el certificado negativo de delitos sexuales vigente.",
-  q10: "Extiende esa verificación a proveedores, monitores y voluntariado con contacto habitual con el alumnado.",
+  q9: "Verifica que todo el personal con contacto habitual con menores aportó el certificado negativo de delitos sexuales antes de incorporarse. La norma no fija plazo de caducidad ni renovación periódica.",
+  q10: "Extiende esa verificación a proveedores, monitores, voluntariado y alumnado en prácticas con contacto habitual con el alumnado.",
   q11: "Comprueba que existe un canal de comunicación/denuncia accesible y difundido para comunicar indicios.",
   q12: "Verifica que el personal conoce el deber de comunicación y sabe a quién y cómo comunicar.",
   q13: "Comprueba la trazabilidad documental: que se registran y custodian las comunicaciones, decisiones y derivaciones.",
@@ -159,9 +186,9 @@ const QUESTION_HELP = {
   q16: "Verifica que las actividades extraescolares y salidas se organizan con evaluación de riesgos, ratios, autorizaciones y seguros.",
   q17: "Comprueba las medidas de seguridad en el transporte escolar (acompañante y control de listas).",
   q18: "Verifica la gestión de alérgenos y la seguridad alimentaria, así como la supervisión del alumnado en el comedor.",
-  q19: "Comprueba que los datos personales se tratan con base jurídica y medidas de seguridad conforme al RGPD.",
+  q19: "Comprueba que el Delegado de Protección de Datos ha revisado los tratamientos de datos propios del sistema de protección del menor. El resto de la protección de datos del centro queda en su ámbito y no se evalúa en este modelo.",
   q20: "Verifica la confidencialidad: que el acceso a información sensible se limita según el principio de necesidad de conocer.",
-  q21: "Comprueba el cumplimiento en materia de Delegado de Protección de Datos (designación o evaluación de su necesidad).",
+  q21: "Comprueba que el centro tiene Delegado de Protección de Datos, obligatorio en todo centro docente (art. 34.1.b LOPDGDD), y que el personal sabe cómo contactar con él.",
   q22: "Verifica que existen cauces definidos de coordinación con servicios sociales, FCSE y Fiscalía de Menores para derivar casos.",
   q23: "Comprueba que el sistema se revisa y mejora mediante auditoría o revisión interna al menos anual.",
   q24: "Verifica la preparación ante una crisis: plan de gestión de crisis y comunicación.",
@@ -173,6 +200,18 @@ const QUESTION_HELP = {
   q30: "Verifica la existencia y, cuando es exigible, el registro del Plan de Autoprotección (Directriz Básica de Autoprotección, Orden INT/1068/2026).",
   q31: "Comprueba que la evacuación se practica de verdad: al menos un simulacro anual registrado.",
   q32: "Verifica que el personal conoce sus funciones en caso de emergencia (alarma, evacuación, ayuda a personas con movilidad reducida, primeros auxilios).",
+  q33: "Verifica que el centro conoce la obligación del art. 35.2.j LOPIVI y la vía rápida de retirada de contenido sexual o violento.",
+  q34: "Comprueba que la comunicación de datos a las autoridades, que no necesita consentimiento, se hace con minimización, seguridad y trazabilidad.",
+  q35: "Verifica que la publicación de imágenes se apoya en un consentimiento libre y específico por canal, prestado por el alumno desde los 14 años o, antes, por sus progenitores.",
+  q36: "Verifica que no existen canales privados entre adultos y menores ni grupos con familias fuera del control del centro; la AEPD los desaconseja.",
+  q37: "Profundiza en la pregunta sobre ciberacoso: no basta con tener protocolo; debe resolver los supuestos digitales que identifica la guía de la AEPD.",
+  q38: "Comprueba que la información del alumno no llega a quien un juez ha apartado de él.",
+  q39: "Comprueba que el Coordinador/a de Bienestar y el Delegado de Protección de Datos colaboran en la gestión de casos: uno protege al menor y el otro asesora sobre cómo tratar y comunicar sus datos.",
+  q40: "Comprueba que las imágenes del alumnado no quedan en dispositivos personales, fuera del control del centro.",
+  q41: "Verifica que la videovigilancia no sustituye a la vigilancia por personas ni invade la intimidad del alumnado. Si el centro no tiene cámaras, el control se da por cumplido.",
+  q42: "Comprueba que las herramientas de detección del acoso no exponen datos sensibles del alumnado.",
+  q43: "Verifica que la IA se usa con herramientas autorizadas por el responsable, sin datos del alumnado en servicios abiertos.",
+  q44: "Comprueba que quien cuida del alumno conoce lo imprescindible de su salud, y nadie más.",
 };
 
 // Responsable del cumplimiento de cada obligación (quién RINDE CUENTAS de que el
@@ -198,7 +237,7 @@ const QUESTION_RESPONSIBLE = {
   q16: "Dirección (con responsable de actividades)",
   q17: "Secretaría (con la empresa de transporte)",
   q18: "Secretaría (con el servicio de comedor)",
-  q19: "DPD (con Dirección)",
+  q19: "DPD (con Coordinador/a de Bienestar)",
   q20: "DPD (con Dirección)",
   q21: "Titularidad (con DPD)",
   q22: "Dirección (con Coordinador/a de Bienestar)",
@@ -212,6 +251,18 @@ const QUESTION_RESPONSIBLE = {
   q30: "Titularidad (con Dirección)",
   q31: "Dirección (con Jefatura de estudios)",
   q32: "Dirección (con Jefatura de estudios)",
+  q33: "Coordinador/a de Bienestar (con Dirección)",
+  q34: "Coordinador/a de Bienestar (con DPD)",
+  q35: "Dirección (con Secretaría)",
+  q36: "Titularidad (con Dirección)",
+  q37: "Coordinador/a de Bienestar (con DPD)",
+  q38: "Secretaría (con Dirección)",
+  q39: "Coordinador/a de Bienestar (con DPD)",
+  q40: "Dirección (con Jefatura de estudios)",
+  q41: "Titularidad (con DPD)",
+  q42: "Coordinador/a de Bienestar (con Jefatura de estudios)",
+  q43: "Titularidad (con DPD)",
+  q44: "Secretaría (con Jefatura de estudios)",
 };
 
 // Referencia normativa PRECISA de cada pregunta, con el artículo cuando es
@@ -228,8 +279,8 @@ const QUESTION_NORMS = {
   q6: "LOE (LO 2/2006), art. 124 (plan de convivencia); protocolo autonómico de acoso escolar.",
   q7: "Convenio de Budapest (ciberdelincuencia); protocolo autonómico de ciberacoso.",
   q8: "LOPIVI (LO 8/2021), arts. 15-16 (deber de comunicación); Directiva 2011/93/UE; Convenio de Lanzarote.",
-  q9: "LOPIVI (LO 8/2021), art. 57 (certificación negativa del Registro Central de Delincuentes Sexuales).",
-  q10: "LOPIVI (LO 8/2021), art. 57; Directiva 2011/93/UE, art. 10 (comprobación de antecedentes).",
+  q9: "LOPIVI (LO 8/2021), art. 57 (certificación negativa del Registro Central de Delincuentes Sexuales); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. XI.",
+  q10: "LOPIVI (LO 8/2021), art. 57; Directiva 2011/93/UE, art. 10 (comprobación de antecedentes); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. XI (profesorado en prácticas).",
   q11: "LOPIVI (LO 8/2021), arts. 13, 15-16 (canal y deber de comunicación).",
   q12: "LOPIVI (LO 8/2021), arts. 15-16; LOPJM (LO 1/1996), art. 13 (deber de comunicación).",
   q13: "Ley 40/2015, arts. 32 y ss. (trazabilidad de actuaciones); RGPD (UE 2016/679), art. 30 (registro de actividades).",
@@ -237,10 +288,10 @@ const QUESTION_NORMS = {
   q15: "Código Civil, arts. 1902-1903 (deber de vigilancia y custodia).",
   q16: "Código Civil, arts. 1902-1903; normativa autonómica de actividades y salidas.",
   q17: "Normativa autonómica de transporte escolar (condiciones de acompañamiento y seguridad).",
-  q18: "Normativa autonómica de comedores escolares; seguridad alimentaria (sistema APPCC).",
-  q19: "RGPD (UE 2016/679), arts. 5, 6 y 9; LOPDGDD (LO 3/2018), art. 7 (edad de consentimiento).",
+  q18: "Normativa autonómica de comedores escolares; seguridad alimentaria (sistema APPCC); RGPD, art. 9.2 (datos de salud); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. V.",
+  q19: "RGPD (UE 2016/679), arts. 38 y 39 (funciones del Delegado de Protección de Datos); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdos. II.J y II.K.",
   q20: "RGPD (UE 2016/679), art. 5.1.f (confidencialidad e integridad); LOPDGDD, deber de confidencialidad.",
-  q21: "RGPD (UE 2016/679), arts. 37-39; LOPDGDD (LO 3/2018), arts. 34-37 (Delegado de Protección de Datos).",
+  q21: "LOPDGDD (LO 3/2018), art. 34.1.b (designación obligatoria en centros docentes) y art. 34.3 (comunicación en diez días); RGPD (UE 2016/679), arts. 37-39; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. II.J.",
   q22: "LOPJM (LO 1/1996), art. 13; LOPIVI (LO 8/2021); LO 1/2004 (coordinación y derivación).",
   q23: "Buena práctica de gestión (UNE-ISO 37301, auditoría interna); sin norma sancionadora directa.",
   q24: "Buena práctica de gestión (plan de crisis y comunicación); sin norma específica.",
@@ -252,6 +303,18 @@ const QUESTION_NORMS = {
   q30: "Directriz Básica de Autoprotección (Orden INT/1068/2026), Anexo I, apdo. 2.D (centros docentes obligados) y apdo. 2.6 (revisión y adaptación de planes); Ley 17/2015 del Sistema Nacional de Protección Civil (régimen sancionador); normativa autonómica.",
   q31: "Directriz Básica de Autoprotección (Orden INT/1068/2026), apdo. 2.5.2 (simulacro al menos una vez al año, evaluando sus resultados); Ley 31/1995 (PRL), art. 20 (medidas de emergencia).",
   q32: "Ley 31/1995 (PRL), art. 20 (medidas de emergencia); Directriz Básica de Autoprotección (Orden INT/1068/2026), apdo. 2.2.3.k (formación en actuaciones para personas de alta vulnerabilidad) y Anexo V.",
+  q33: "LOPIVI (LO 8/2021), art. 35.2.j (comunicación a la autoridad de protección de datos); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. II.K y anexo II (Canal prioritario).",
+  q34: "LOPJM (LO 1/1996), art. 13; LOPIVI (LO 8/2021), arts. 15-16; RGPD, art. 6.1.c; LOPDGDD, art. 8.1; LO 7/2021, art. 7; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VII.",
+  q35: "LOPDGDD (LO 3/2018), arts. 7 y 92; RGPD, arts. 6.1.a y 7; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdos. VI y VIII.",
+  q36: "RGPD, art. 5.1.f (confidencialidad); LOPIVI (LO 8/2021), entornos seguros (artículo a verificar); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
+  q37: "LOPIVI (LO 8/2021), art. 34 (protocolos de actuación); Reglamento (UE) 2024/1689 de Inteligencia Artificial, art. 5, modificado por el Reglamento (UE) 2026/1744; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
+  q38: "Código Civil, art. 156 (patria potestad; a verificar); LO 1/2004, art. 63 (protección de datos de las víctimas); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VII.",
+  q39: "LOPIVI (LO 8/2021), art. 35; RGPD, art. 39 (funciones del Delegado de Protección de Datos); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. II.K.",
+  q40: "RGPD, arts. 5.1.f y 32 (confidencialidad y seguridad); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VI.",
+  q41: "LOPDGDD (LO 3/2018), art. 22 (videovigilancia) y art. 89 (control laboral); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VI.",
+  q42: "RGPD, arts. 5.1.c y 9 (minimización y categorías especiales); Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. V.",
+  q43: "RGPD, arts. 22 y 28; Reglamento (UE) 2024/1689 de Inteligencia Artificial, arts. 5 y 26 y anexo III.3; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdo. VIII.",
+  q44: "RGPD, art. 9.2 (datos de salud); LOE, disposición adicional 23.ª; Guía AEPD de protección de datos en el ámbito educativo (nov. 2026), apdos. V y VII.",
 };
 
 // Devuelve la ficha completa de una pregunta: número, texto, propósito,
@@ -310,7 +373,7 @@ const DEFAULT_WEIGHTS = {
     q16: { direccion: 50, jefatura: 50 },
     q17: { nodocente: 100 },
     q18: { nodocente: 100 },
-    q19: { dpd: 48, nodocente: 52 },
+    q19: { coordinador: 50, dpd: 50 },                         // revisión del DPD (en públicos, suele contestar el coordinador)
     q20: { dpd: 50, direccion: 50 },
     q21: { titularidad: 50, dpd: 50 },
     q22: { direccion: 48, coordinador: 52 },
@@ -324,6 +387,18 @@ const DEFAULT_WEIGHTS = {
     q30: { titularidad: 50, direccion: 50 },
     q31: { profesorado: 45, jefatura: 35, direccion: 20 },     // simulacros realizados
     q32: { profesorado: 50, nodocente: 50 },                   // funciones en emergencia
+    q33: { coordinador: 50, dpd: 25, direccion: 25 },          // difusión ilícita: AEPD y Canal prioritario
+    q34: { coordinador: 40, nodocente: 35, direccion: 25 },    // comunicación de datos a autoridades
+    q35: { profesorado: 40, nodocente: 35, direccion: 25 },    // autorizaciones de imagen
+    q36: { profesorado: 50, nodocente: 30, direccion: 20 },    // canales de comunicación del centro
+    q37: { profesorado: 40, coordinador: 35, jefatura: 25 },   // protocolo digital
+    q38: { nodocente: 50, profesorado: 50 },                   // resoluciones judiciales sobre progenitores
+    q39: { coordinador: 50, dpd: 25, direccion: 25 },          // colaboración coordinador–DPD
+    q40: { profesorado: 50, nodocente: 30, jefatura: 20 },     // imágenes solo con dispositivos del centro
+    q41: { nodocente: 40, dpd: 30, direccion: 30 },            // videovigilancia
+    q42: { profesorado: 40, coordinador: 35, jefatura: 25 },   // sociogramas y encuestas
+    q43: { profesorado: 50, dpd: 25, titularidad: 25 },        // norma de uso de IA
+    q44: { profesorado: 40, nodocente: 35, jefatura: 25 },     // datos de salud
   },
 };
 
